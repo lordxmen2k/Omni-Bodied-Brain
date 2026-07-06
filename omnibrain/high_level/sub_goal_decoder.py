@@ -84,4 +84,4 @@ class SubGoal:
         )
 
 
-__all__ = ["Primitive", "TargetType", "Termination", "SubGoal"]
+__all__ = ["Primitive", "TargetType", "Termination", "SubGoal", "SubGoalDecoderHead", "decode_sub_goal_from_logits", "flatten_sub_goal", "sub_goal_to_tensor", "PARAMS_DIM"]

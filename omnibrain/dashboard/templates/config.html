@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Config — {{ body }}</h1>
+<pre>{{ cfg | tojson(indent=2) }}</pre>
+{% endblock %}

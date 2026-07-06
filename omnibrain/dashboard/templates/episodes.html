@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Episodes — {{ body }}</h1>
+
+<form hx-get="/episodes" hx-target="main" hx-trigger="change">
+  <label>Body:
+    <select name="body">
+      <option value="franka" {% if body == 'franka' %}selected{% endif %}>Franka</option>
+      <option value="humanoid" {% if body == 'humanoid' %}selected{% endif %}>Humanoid</option>
+      <option value="quadruped" {% if body == 'quadruped' %}selected{% endif %}>Quadruped</option>
+      <option value="mobile_manipulator" {% if body == 'mobile_manipulator' %}selected{% endif %}>Mobile Manipulator</option>
+      <option value="wheeled" {% if body == 'wheeled' %}selected{% endif %}>Wheeled</option>
+    </select>
+  </label>
+</form>
+
+<section>
+  <h2>Observation keys</h2>
+  <ul>{% for k in obs_keys %}<li>{{ k }}</li>{% endfor %}</ul>
+  <p class="muted">3D viewer embed is post-Month-1. Today this page lists the env's obs schema only.</p>
+</section>
+{% endblock %}

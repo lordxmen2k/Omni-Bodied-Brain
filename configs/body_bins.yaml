@@ -1,8 +1,6 @@
-"""Per-body YAML: bin assignment only (spec §4.3).
-
-Loaded by transfer test code to validate "the held-out body is in a different
-bin than training bodies."
-"""
+# Per-body YAML: bin assignment only (spec §4.3).
+# Loaded by transfer test code to validate "the held-out body is in a different
+# bin than training bodies."
 
 bins:
   1:

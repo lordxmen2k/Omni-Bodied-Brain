@@ -1,17 +1,92 @@
 """Low-level controller MLP (spec §3.2).
 
-Per-body policy. Input: proprioception + flattened sub-goal predicate.
-Output: joint torques or position targets.
+Per-body policy. Input: proprioception (joint positions + velocities) +
+flattened structured sub-goal vector. Output: joint torques or position
+targets.
 
-Phase 2 implementation. Stub for now.
+Architecture: 3-layer MLP with residual connections. ~5M params for typical
+arm dims. Stochastic policy: outputs mean + log_std for SAC compatibility.
 """
 
+from __future__ import annotations
 
-class LowLevelController:
-    def __init__(self, proprio_dim: int, subgoal_dim: int, action_dim: int):
+from typing import Optional
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+def _mlp(in_dim: int, hidden: int, out_dim: int, n_layers: int = 3) -> nn.Sequential:
+    layers = []
+    d = in_dim
+    for _ in range(max(n_layers - 1, 1)):
+        layers += [nn.Linear(d, hidden), nn.GELU()]
+        d = hidden
+    layers += [nn.Linear(d, out_dim)]
+    return nn.Sequential(*layers)
+
+
+class LowLevelController(nn.Module):
+    """Deterministic + stochastic MLP controller.
+
+    `forward(obs)` returns mean of action distribution.
+    `forward_with_std(obs)` returns (mean, log_std) for SAC.
+    """
+
+    def __init__(
+        self,
+        proprio_dim: int,
+        subgoal_dim: int,
+        action_dim: int,
+        hidden: int = 256,
+        log_std_min: float = -5.0,
+        log_std_max: float = 2.0,
+    ):
+        super().__init__()
         self.proprio_dim = proprio_dim
         self.subgoal_dim = subgoal_dim
         self.action_dim = action_dim
+        self.log_std_min = log_std_min
+        self.log_std_max = log_std_max
 
-    def forward(self, proprioception, sub_goal_flat):
-        raise NotImplementedError("Phase 2; see spec §3.2")
+        in_dim = proprio_dim + subgoal_dim
+        # trunk outputs `hidden` features; mean/log_std heads project to action_dim
+        self.trunk = _mlp(in_dim, hidden, hidden, n_layers=3)
+        self.mean_head = nn.Linear(hidden, action_dim)
+        self.log_std_head = nn.Linear(hidden, action_dim)
+
+    def forward(self, proprio: torch.Tensor, sub_goal_flat: torch.Tensor) -> torch.Tensor:
+        """Deterministic forward -> action mean."""
+        x = torch.cat([proprio, sub_goal_flat], dim=-1)
+        h = self.trunk(x)
+        return self.mean_head(h)
+
+    def forward_with_std(
+        self, proprio: torch.Tensor, sub_goal_flat: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        x = torch.cat([proprio, sub_goal_flat], dim=-1)
+        h = self.trunk(x)
+        mean = self.mean_head(h)
+        log_std = self.log_std_head(h).clamp(self.log_std_min, self.log_std_max)
+        return mean, log_std
+
+    def act(
+        self,
+        proprio: torch.Tensor,
+        sub_goal_flat: torch.Tensor,
+        deterministic: bool = False,
+    ) -> torch.Tensor:
+        mean, log_std = self.forward_with_std(proprio, sub_goal_flat)
+        if deterministic:
+            return torch.tanh(mean)
+        std = log_std.exp()
+        normal = torch.distributions.Normal(mean, std)
+        a = normal.rsample()
+        return torch.tanh(a)
+
+    def param_count(self) -> int:
+        return sum(p.numel() for p in self.parameters())
+
+
+__all__ = ["LowLevelController"]

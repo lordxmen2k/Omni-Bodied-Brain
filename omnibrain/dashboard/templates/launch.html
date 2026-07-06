@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Launch training run</h1>
+<form hx-post="/launch" hx-target="#launch-result" hx-swap="outerHTML">
+  <label>Body:
+    <select name="body">
+      {% for b in bodies %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Steps:
+    <input type="number" name="steps" value="200" min="10" max="100000">
+  </label>
+  <button type="submit">Launch</button>
+  <div id="launch-result"></div>
+</form>
+{% endblock %}

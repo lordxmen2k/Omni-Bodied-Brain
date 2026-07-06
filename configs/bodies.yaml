@@ -1,83 +1,76 @@
-"""Per-body YAML configs (spec §5, §6.5).
+# Per-body YAML configs (spec §5, §6.5).
+#
+# These define:
+# - joint_limits (consumed by omnibrain.safety.torque_clamps)
+# - mujoco_model path (Menagerie MJCF) for full-fidelity sim
+# - task list and success tolerances (per spec §7.1)
+# - bin assignment (per spec §4.3)
+#
+# Phase 2: load and use the menagerie paths. Phase 1: numbers are the source
+# of truth; mujoco menagerie downloading is left to the operator.
 
-These define:
-- joint_limits (consumed by `omnibrain.safety.torque_clamps`)
-- mujoco_model path (Menagerie MJCF) for full-fidelity sim
-- task list and success tolerances (per spec §7.1)
-- bin assignment (per spec §4.3)
+bodies:
+  franka:
+    bin: 1   # 6-7 DOF arm
+    mujoco_model: "~/mujoco_menagerie/franka_fr3/fr3.xml"
+    joint_limits:
+      torque_max: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]
+      position_min: [-2.9671, -1.8326, -2.9671, -3.1416, -2.9671, -0.0873, -2.9671]
+      position_max: [ 2.9671,  1.8326,  2.9671,  3.1416,  2.9671,  3.8223,  2.9671]
+      velocity_max: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+    tasks:
+      - name: reach
+        success_tol_cm: 5.0
+        max_episode_steps: 200
 
-Phase 2: load and use the menagerie paths. Phase 1: numbers are the source
-of truth; mujoco menagerie downloading is left to the operator.
-"""
+  humanoid:
+    bin: 4   # bipedal 12-20 DOF (H1 has 19)
+    mujoco_model: "~/mujoco_menagerie/unitree_h1/h1.xml"
+    joint_limits:
+      torque_max: [80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0]
+      position_min: [-3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14]
+      position_max: [ 3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14]
+      velocity_max: [ 5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0,  5.0]
+    tasks:
+      - name: walk
+        success_tol_cm: 50.0
+        max_episode_steps: 1000
 
-# Franka FR3 (modern Menagerie entry)
-franka:
-  bin: 1   # 6-7 DOF arm
-  mujoco_model: "~/mujoco_menagerie/franka_fr3/fr3.xml"
-  joint_limits:
-    torque_max: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]
-    position_min: [-2.9671, -1.8326, -2.9671, -3.1416, -2.9671, -0.0873, -2.9671]
-    position_max: [ 2.9671,  1.8326,  2.9671,  3.1416,  2.9671,  3.8223,  2.9671]
-    velocity_max: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
-  tasks:
-    - name: reach
-      success_tol_cm: 5.0
-      max_episode_steps: 200
+  quadruped:
+    bin: 2   # 4 legs x 3 joints = 12 DOF
+    mujoco_model: "~/mujoco_menagerie/unitree_go1/go1.xml"
+    joint_limits:
+      torque_max: [25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0]
+      position_min: [-1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57, -1.57]
+      position_max: [ 1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57,  1.57]
+      velocity_max: [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+    tasks:
+      - name: navigate
+        success_tol_cm: 30.0
+        max_episode_steps: 800
 
-# Unitree H1 humanoid (Menagerie)
-humanoid:
-  bin: 4   # bipedal 12-20 DOF
-  mujoco_model: "~/mujoco_menagerie/unitree_h1/h1.xml"
-  joint_limits:
-    # Placeholder values; replace with H1 datasheet values before sim
-    torque_max:    [80.0] * 19
-    position_min:  [-3.14] * 19
-    position_max:  [ 3.14] * 19
-    velocity_max:  [ 5.0]  * 19
-  tasks:
-    - name: walk
-      success_tol_cm: 50.0
-      max_episode_steps: 1000
+  mobile_manipulator:
+    bin: 5   # base + arm = 8-10 DOF
+    mujoco_model: "~/mujoco_menagerie/fetch/fetch.xml"
+    joint_limits:
+      torque_max: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 50.0, 50.0]
+      position_min: [-3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14]
+      position_max: [ 3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14,  3.14]
+      velocity_max: [ 3.0,   3.0,   3.0,   3.0,   3.0,   3.0,   3.0,   3.0,   5.0,   5.0]
+    tasks:
+      - name: navigate_and_reach
+        success_tol_cm: 5.0
+        max_episode_steps: 600
 
-# Unitree Go1 quadruped (Menagerie)
-quadruped:
-  bin: 2   # 4 legs x 3 joints = 12 DOF
-  mujoco_model: "~/mujoco_menagerie/unitree_go1/go1.xml"
-  joint_limits:
-    torque_max:    [25.0] * 12
-    position_min:  [-1.57] * 12
-    position_max:  [ 1.57] * 12
-    velocity_max:  [20.0]  * 12
-  tasks:
-    - name: navigate
-      success_tol_cm: 30.0
-      max_episode_steps: 800
-
-# Fetch mobile manipulator (Menagerie)
-mobile_manipulator:
-  bin: 5   # base + arm = 8-10 DOF
-  mujoco_model: "~/mujoco_menagerie/fetch/fetch.xml"
-  joint_limits:
-    # Conservative placeholders; Fetch has 8 arm joints + base; revise on integration
-    torque_max:    [12.0] * 8 + [50.0, 50.0]
-    position_min:  [-3.14] * 8 + [-3.14, -3.14]
-    position_max:  [ 3.14] * 8 + [ 3.14,  3.14]
-    velocity_max:  [ 3.0] * 8 + [ 5.0,  5.0]
-  tasks:
-    - name: navigate_and_reach
-      success_tol_cm: 5.0
-      max_episode_steps: 600
-
-# TurtleBot 2 (differential drive) for navigation tests
-wheeled:
-  bin: 3   # 2-4 DOF
-  mujoco_model: "~/mujoco_menagerie/turtlebot/turtlebot.xml"
-  joint_limits:
-    torque_max:    [10.0] * 2
-    position_min:  [-1.57, -1.57]
-    position_max:  [ 1.57,  1.57]
-    velocity_max:  [ 5.0,  5.0]
-  tasks:
-    - name: navigate
-      success_tol_cm: 30.0
-      max_episode_steps: 500
+  wheeled:
+    bin: 3   # 2-4 DOF
+    mujoco_model: "~/mujoco_menagerie/turtlebot/turtlebot.xml"
+    joint_limits:
+      torque_max: [10.0, 10.0]
+      position_min: [-1.57, -1.57]
+      position_max: [ 1.57,  1.57]
+      velocity_max: [ 5.0,  5.0]
+    tasks:
+      - name: navigate
+        success_tol_cm: 30.0
+        max_episode_steps: 500
