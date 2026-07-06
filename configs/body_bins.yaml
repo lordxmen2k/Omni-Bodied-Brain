@@ -1,0 +1,30 @@
+"""Per-body YAML: bin assignment only (spec §4.3).
+
+Loaded by transfer test code to validate "the held-out body is in a different
+bin than training bodies."
+"""
+
+bins:
+  1:
+    name: "6-7 DOF arm"
+    examples: [franka]
+  2:
+    name: "Quadruped (12 DOF)"
+    examples: [quadruped]
+  3:
+    name: "Wheeled base"
+    examples: [wheeled]
+  4:
+    name: "Bipedal humanoid"
+    examples: [humanoid]
+  5:
+    name: "Mobile manipulator"
+    examples: [mobile_manipulator]
+
+# Body name -> bin
+body_to_bin:
+  franka: 1
+  humanoid: 4
+  quadruped: 2
+  mobile_manipulator: 5
+  wheeled: 3

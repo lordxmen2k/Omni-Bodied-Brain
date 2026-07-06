@@ -1,0 +1,43 @@
+# Pinned for reproducibility. Move to ranges before v1.0.
+# Core ML stack
+torch>=2.0,<3.0
+transformers>=4.40,<5.0
+peft>=0.10,<1.0
+accelerate>=0.27,<2.0
+
+# Sim + envs
+mujoco>=3.1,<4.0
+gymnasium>=0.29,<1.0
+numpy>=1.24,<2.0
+
+# RL (we recommend CleanRL for its hackability; SB3 is an alternative)
+cleanrl>=0.6.0
+
+# Config + logging
+hydra-core>=1.3
+omegaconf>=2.3
+wandb>=0.16
+
+# Data + viz
+datasets>=2.18
+pyarrow>=15
+matplotlib>=3.8
+
+# Dev / test
+pytest>=8.0
+pytest-cov>=4.1
+ruff>=0.3
+
+# Optional (not required for current v1 smoke test; uncomment when needed)
+# mujoco-mjx>=3.1     # GPU-parallel SIM (training-throughput boost)
+# jax[cuda12]>=0.4.25  # MJX backend
+# onnx>=1.15          # model export for deployment
+# torchviz>=0.0.2     # graph viz
+
+# Visualization / dashboard (per ADR-002)
+# FastAPI + Jinja2 + HTMX runtime is loaded from CDN in the template;
+# only FastAPI + Jinja2 are required for the server side.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+jinja2>=3.1
+sse-starlette>=2.0
