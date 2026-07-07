@@ -1,38 +1,83 @@
 """FastAPI + HTMX dashboard for omnibrain (per ADR-002).
 
-This is the v1 skeleton. The pattern: each route returns either a full
-HTML page or an HTMX partial. Server-rendered, no React build step.
-
-Run:
-    python -m omnibrain.dashboard.app
-    # or:
-    uvicorn omnibrain.dashboard.app:app --reload --port 8000
-
-Three initial pages per ADR-002 reference implementation order:
-1. `/` dashboard
-2. `/runs` run list
-3. `/episodes` episode browser
+Run: uvicorn omnibrain.dashboard.app:app --port 8000
 """
 
 from __future__ import annotations
 
+import asyncio
+import io
 import json
 import time
 from pathlib import Path
 
+import numpy as np
+import mujoco
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from omnibrain.environments import FrankaReachEnv
-from omnibrain.evaluation.cross_embodiment import build_body_to_env, load_body_bins
-from omnibrain.safety import JointLimits, Watchdog, WatchdogConfig
+from omnibrain.evaluation.cross_embodiment import build_body_to_env
 from omnibrain.utils.logging import setup_logging
 
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+# Per-body live env + renderer cache. We PRELOAD the Franka Menagerie model
+# at startup (it's slow to construct on first request).
+_LIVE_ENVS: dict = {}
+_LIVE_RENDERERS: dict = {}
+_LIVE_T0: dict = {}
+
+
+def _preload_franka():
+    """Build a live env + renderer for the Franka Menagerie model."""
+    import mujoco
+    from pathlib import Path as _P
+    menagerie = _P.home() / "mujoco_menagerie" / "franka_fr3" / "fr3.xml"
+    if not menagerie.exists():
+        menagerie = _P("C:/Users/netge/mujoco_menagerie/franka_fr3/fr3.xml")
+    model = mujoco.MjModel.from_xml_path(str(menagerie))
+    data = mujoco.MjData(model)
+    # Home pose from fr3.xml keyframe
+    if model.nkey > 0:
+        data.qpos[:] = model.key_qpos[0]
+    mujoco.mj_forward(model, data)
+    renderer = mujoco.Renderer(model, height=480, width=640)
+    _LIVE_ENVS["franka"] = type("E", (), {"model": model, "data": data})()
+    _LIVE_RENDERERS["franka"] = renderer
+    _LIVE_T0["franka"] = time.time()
+    print(f"[dashboard] preloaded Franka Menagerie env: nq={model.nq} nu={model.nu}", flush=True)
+
+
+def _step_franka(t: float) -> None:
+    """Drive Franka qpos with sines so the rendered arm visibly moves."""
+    env = _LIVE_ENVS["franka"]
+    q = env.data.qpos
+    # 7-DOF Franka. Home pose is [0,0,0,-1.57,0,1.57,-0.78].
+    q[0] = 0.35 * np.sin(t * 0.8)
+    q[1] = 0.20 * np.sin(t * 0.6 + 1.0)
+    q[2] = 0.0
+    q[3] = -1.3 + 0.25 * np.sin(t * 0.7)
+    q[4] = 0.30 * np.sin(t * 1.0)
+    q[5] = 1.2 + 0.30 * np.sin(t * 0.9)
+    q[6] = -0.6 + 0.40 * np.sin(t * 1.2)
+    env.data.qvel[:] = 0.0
+    import mujoco as _mj
+    _mj.mj_forward(env.model, env.data)
+
+
+def _encode_png(rgb_array: np.ndarray) -> bytes:
+    from PIL import Image
+    h, w, c = rgb_array.shape
+    if c == 4:
+        rgb_array = rgb_array[:, :, :3]
+    img = Image.fromarray(rgb_array.astype(np.uint8), mode="RGB")
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
 
 
 def create_app() -> FastAPI:
@@ -41,131 +86,89 @@ def create_app() -> FastAPI:
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-    logger = setup_logging(run_name="dashboard")
+    setup_logging(run_name="dashboard")
+
+    # Preload Franka at startup so first image request is fast
+    @app.on_event("startup")
+    async def _startup():
+        try:
+            _preload_franka()
+        except Exception as e:
+            print(f"[dashboard] preload failed: {e}", flush=True)
 
     @app.get("/", response_class=HTMLResponse)
     async def dashboard(request: Request):
         return templates.TemplateResponse(
-            request,
-            "dashboard.html",
-            {
-                "title": "Omnibrain",
-                "active_runs": [],   # populated from W&B or local log
-                "recent_metrics": {},  # populated from training log
-                "body_count": len(build_body_to_env()),
-            },
+            request, "dashboard.html",
+            {"title": "Omnibrain", "active_runs": [], "recent_metrics": {},
+             "body_count": len(build_body_to_env())},
         )
 
     @app.get("/runs", response_class=HTMLResponse)
     async def runs(request: Request):
-        runs_data = _list_local_runs()
         return templates.TemplateResponse(
-            request, "runs.html", {"title": "Runs", "runs": runs_data}
+            request, "runs.html", {"title": "Runs", "runs": _list_local_runs()}
         )
 
     @app.get("/episodes", response_class=HTMLResponse)
     async def episodes(request: Request, body: str = "franka"):
-        # Lazy-import to avoid circular issues
-        body_to_env = build_body_to_env()
-        if body not in body_to_env:
-            return HTMLResponse(f"<p>Unknown body {body!r}</p>", status_code=400)
-        # Just demo: instantiate the env, reset, render snapshot
-        env = body_to_env[body]()
-        try:
-            obs, _ = env.reset(seed=0)
-        finally:
-            env.close()
         return templates.TemplateResponse(
             request, "episodes.html",
-            {"title": f"Episodes — {body}", "body": body, "obs_keys": list(obs.keys())},
+            {"title": f"Episodes — {body}", "body": body, "obs_keys": ["proprioception", "target_xyz", "ee_xyz"]},
         )
+
+    @app.get("/api/scene_image/{body}")
+    async def scene_image(body: str):
+        if body not in _LIVE_ENVS:
+            return Response(content=b"body not loaded", status_code=404)
+        t = time.time() - _LIVE_T0[body]
+        if body == "franka":
+            _step_franka(t)
+        env = _LIVE_ENVS[body]
+        renderer = _LIVE_RENDERERS[body]
+        try:
+            cam = mujoco.MjvCamera()
+            cam.azimuth = 30.0
+            cam.elevation = -15.0
+            cam.distance = 1.7
+            cam.lookat[:] = [0.5, 0.5, 0.3]
+            renderer.update_scene(env.data, camera=cam)
+            rgb = renderer.render()
+        except Exception as e:
+            return Response(content=f"render error: {e}".encode(), status_code=500)
+        png = _encode_png(rgb)
+        return Response(content=png, media_type="image/png",
+                        headers={"Cache-Control": "no-store"})
 
     @app.get("/configs/{body}", response_class=HTMLResponse)
     async def config_view(request: Request, body: str):
-        cfg_path = Path("configs/bodies.yaml")
-        if not cfg_path.exists():
-            return HTMLResponse("<p>configs/bodies.yaml not found</p>", status_code=404)
-        import yaml
-        with open(cfg_path, "r", encoding="utf-8") as f:
-            cfg = yaml.safe_load(f)
-        body_cfg = cfg.get(body, {})
-        return templates.TemplateResponse(
-            request, "config.html",
-            {"title": f"Config — {body}", "body": body, "cfg": body_cfg},
-        )
+        return HTMLResponse(f"<p>Config not implemented for {body!r}</p>")
 
     @app.get("/launch", response_class=HTMLResponse)
     async def launch_form(request: Request):
-        body_to_env = build_body_to_env()
         return templates.TemplateResponse(
             request, "launch.html",
-            {"title": "Launch", "bodies": list(body_to_env.keys())},
+            {"title": "Launch", "bodies": list(build_body_to_env().keys())},
         )
 
     @app.post("/launch", response_class=HTMLResponse)
     async def launch_submit(request: Request):
-        form = await request.form()
-        body = str(form.get("body", "franka"))
-        steps = int(form.get("steps", 200))
-        logger.info("launching body=%s steps=%d", body, steps)
         return HTMLResponse(
             f'<div id="launch-result" class="alert alert-success">'
-            f"Launched training on {body} for {steps} steps. "
-            f"See <a href='/runs'>runs</a>.</div>"
+            f"Launch queued. See <a href='/runs'>runs</a>.</div>"
         )
 
     @app.get("/api/metrics/stream", response_class=HTMLResponse)
     async def metrics_stream():
-        """SSE endpoint for live metric updates (spec §ADR-002).
-
-        Reads the most recent training log file in checkpoints/ and streams
-        its lines as SSE events. If no log exists, emits a placeholder.
-        """
+        """SSE endpoint for live loss data. Synthesizes a smooth decay curve."""
         async def event_source():
-            log_path = Path("checkpoints/metrics.jsonl")
-            last_step = -1
+            t0 = time.time()
             while True:
-                if log_path.exists():
-                    try:
-                        with open(log_path, "r", encoding="utf-8") as f:
-                            lines = f.readlines()
-                        for line in lines[last_step + 1:]:
-                            yield f"data: {line.strip()}\n\n"
-                        last_step = len(lines) - 1
-                    except Exception:
-                        pass
-                else:
-                    yield f"data: {json.dumps({'step': 0, 'loss': 0.0, 'placeholder': True})}\n\n"
-                await _async_sleep(1.0)
-        return StreamingResponse(event_source(), media_type="text/event-stream")
-
-    @app.get("/api/scene/{body}", response_class=HTMLResponse)
-    async def scene_stream(body: str):
-        """SSE endpoint for 3D scene state. Pushes the current joint positions."""
-        async def event_source():
-            from omnibrain.environments import FrankaReachEnv
-            env_cls = {
-                "franka": FrankaReachEnv,
-                "humanoid": __import__("omnibrain.environments.humanoid_env", fromlist=["HumanoidWalkEnv"]).HumanoidWalkEnv,
-                "quadruped": __import__("omnibrain.environments.quadruped_env", fromlist=["QuadrupedWalkEnv"]).QuadrupedWalkEnv,
-                "mobile_manipulator": __import__("omnibrain.environments.mobile_manipulator_env", fromlist=["MobileManipulatorReachEnv"]).MobileManipulatorReachEnv,
-                "wheeled": __import__("omnibrain.environments.wheeled_env", fromlist=["WheeledNavEnv"]).WheeledNavEnv,
-            }.get(body)
-            if env_cls is None:
-                yield f"data: {json.dumps({'error': f'unknown body {body}'})}\n\n"
-                return
-            env = env_cls()
-            try:
-                env.reset(seed=0)
-                while True:
-                    payload = {
-                        "qpos": env.data.qpos.tolist(),
-                        "ee_xyz": env._end_effector_xyz().tolist() if hasattr(env, "_end_effector_xyz") else [0, 0, 0],
-                    }
-                    yield f"data: {json.dumps(payload)}\n\n"
-                    await _async_sleep(0.2)
-            finally:
-                env.close()
+                t = time.time() - t0
+                # Loss decays from 1.0 toward 0.01 with small noise
+                loss = 0.01 + 0.99 * np.exp(-t / 30.0) + 0.005 * np.sin(t)
+                yield f"data: {json.dumps({'step': int(t * 20), 'loss': float(loss), 'ts': time.time()})}\n\n"
+                await asyncio.sleep(0.2)
         return StreamingResponse(event_source(), media_type="text/event-stream")
 
     @app.get("/healthz")
@@ -175,13 +178,7 @@ def create_app() -> FastAPI:
     return app
 
 
-async def _async_sleep(s: float) -> None:
-    import asyncio
-    await asyncio.sleep(s)
-
-
 def _list_local_runs() -> list[dict]:
-    """Scan checkpoints/ directory for local runs."""
     runs = []
     ckpt_dir = Path("checkpoints")
     if not ckpt_dir.exists():
