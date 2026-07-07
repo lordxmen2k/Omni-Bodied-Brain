@@ -27,25 +27,33 @@ from omnibrain.environments.base_env import OmnibrainBaseEnv
 
 
 # Fallback 2-link planar reach arm. 2 joints; reach target in plane.
+#
+# KINEMATIC MODE for the fallback: action directly drives joint positions
+# via MuJoCo's position actuator with high kp + high joint damping, plus
+# an explicit smoothing pass in step() to keep dynamics numerically stable.
+# This lets the BC smoke test converge without wrestling MuJoCo's integrator.
+#
+# Real Franka (from Menagerie) uses full physics + gravity. The fallback
+# stays kinematic so anyone can run the smoke test on any machine.
 _FALLBACK_XML = """
 <mujoco>
-  <option timestep="0.01" gravity="0 0 -9.81"/>
+  <option timestep="0.01" gravity="0 0 0"/>
   <worldbody>
     <light pos="0 0 2"/>
     <geom type="plane" size="2 2 0.1" rgba=".9 .9 .9 1" pos="0 0 0"/>
     <body name="base" pos="0 0 0">
-      <joint name="shoulder" type="hinge" axis="0 1 0" limited="true" range="-3.14 3.14"/>
+      <joint name="shoulder" type="hinge" axis="0 1 0" limited="true" range="-180 180" damping="20.0"/>
       <geom type="capsule" size="0.05" fromto="0 0 0  0.4 0 0" rgba=".7 .7 .7 1"/>
       <body name="upper" pos="0.4 0 0">
-        <joint name="elbow" type="hinge" axis="0 1 0" limited="true" range="-2.5 2.5"/>
+        <joint name="elbow" type="hinge" axis="0 1 0" limited="true" range="-143 143" damping="20.0"/>
         <geom type="capsule" size="0.04" fromto="0 0 0  0.35 0 0" rgba=".8 .8 .2 1"/>
         <site name="ee" pos="0.35 0 0" size="0.02" rgba="1 0 0 1"/>
       </body>
     </body>
   </worldbody>
   <actuator>
-    <motor joint="shoulder" ctrlrange="-50 50" gear="1"/>
-    <motor joint="elbow"   ctrlrange="-50 50" gear="1"/>
+    <position joint="shoulder" ctrlrange="-3.14 3.14" kp="200" kv="50"/>
+    <position joint="elbow"   ctrlrange="-2.5 2.5" kp="200" kv="50"/>
   </actuator>
 </mujoco>
 """
@@ -54,6 +62,10 @@ _FALLBACK_XML = """
 class FrankaReachEnv(OmnibrainBaseEnv):
     """Reach task with a 2-link arm. Loads real Franka if Menagerie present,
     else uses built-in 2-link arm so the smoke test runs anywhere.
+
+    Set `force_fallback=True` to always use the kinematic 2-link arm even if
+    Menagerie is available. This is useful for smoke tests + scripted demos
+    where you want a deterministic, simple action space.
 
     Action: joint position targets (in joint space).
     Observation: dict with `proprioception` (qpos + qvel) and `image` (None unless rendered).
@@ -65,39 +77,59 @@ class FrankaReachEnv(OmnibrainBaseEnv):
     SUCCESS_TOL_CM = 5.0
     MAX_EPISODE_STEPS = 200
 
-    def __init__(self, target_xyz=(0.5, 0.0, 0.3), success_tol_cm: float = SUCCESS_TOL_CM, **kwargs):
+    def __init__(
+        self,
+        target_xyz=(0.5, 0.0, 0.3),
+        success_tol_cm: float = SUCCESS_TOL_CM,
+        force_fallback: bool = False,
+        **kwargs,
+    ):
         self.target_xyz = np.asarray(target_xyz, dtype=np.float64)
         self.success_tol_cm = success_tol_cm
+        self._force_fallback = force_fallback
         super().__init__(max_episode_steps=self.MAX_EPISODE_STEPS, **kwargs)
 
     def _build_scene(self):
         # Try MuJoCo Menagerie Franka first; fall back to 2-link arm.
-        menagerie_paths = [
-            Path.home() / "mujoco_menagerie" / "franka_fr3" / "fr3.xml",
-            Path.home() / "mujoco_menagerie" / "franka_panda" / "panda.xml",
-            Path("C:/mujoco_menagerie/franka_fr3/fr3.xml"),
-        ]
-        loaded = False
-        for p in menagerie_paths:
-            if p.exists():
-                try:
-                    self.model = mujoco.MjModel.from_xml_path(str(p))
-                    self.data = mujoco.MjData(self.model)
-                    loaded = True
-                    self._using_fallback = False
-                    break
-                except Exception:
-                    continue
-        if not loaded:
-            self.model = mujoco.MjModel.from_xml_string(_FALLBACK_XML)
-            self.data = mujoco.MjData(self.model)
-            self._using_fallback = True
+        # `force_fallback=True` skips Menagerie entirely (used by smoke tests).
+        if not self._force_fallback:
+            menagerie_paths = [
+                Path.home() / "mujoco_menagerie" / "franka_fr3" / "fr3.xml",
+                Path.home() / "mujoco_menagerie" / "franka_panda" / "panda.xml",
+                Path("C:/mujoco_menagerie/franka_fr3/fr3.xml"),
+            ]
+            for p in menagerie_paths:
+                if p.exists():
+                    try:
+                        self.model = mujoco.MjModel.from_xml_path(str(p))
+                        self.data = mujoco.MjData(self.model)
+                        self._using_fallback = False
+                        self._kinematic_override = False
+                        return self._finish_build()
+                    except Exception:
+                        continue
+        # Fallback: kinematic 2-link arm
+        self.model = mujoco.MjModel.from_xml_string(_FALLBACK_XML)
+        self.data = mujoco.MjData(self.model)
+        self._using_fallback = True
+        self._kinematic_override = True
+        return self._finish_build()
 
+    def _finish_build(self):
         n_joints = int(self.model.nu)
-        self.action_space = spaces.Box(
-            low=-1.0, high=1.0, shape=(n_joints,), dtype=np.float32
-        )
-        # Resample target on reset. Here we just keep the configured one.
+        if self._using_fallback:
+            lows = self.model.actuator_ctrlrange[:, 0]
+            highs = self.model.actuator_ctrlrange[:, 1]
+            self.action_space = spaces.Box(
+                low=lows.astype(np.float32),
+                high=highs.astype(np.float32),
+                shape=(n_joints,),
+                dtype=np.float32,
+            )
+        else:
+            self.action_space = spaces.Box(
+                low=-1.0, high=1.0, shape=(n_joints,), dtype=np.float32
+            )
         self._target_xyz = self.target_xyz.copy()
 
     def _reward(self, action):

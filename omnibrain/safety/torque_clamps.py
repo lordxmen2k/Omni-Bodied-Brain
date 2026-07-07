@@ -64,13 +64,15 @@ def clamp_torques(torques: np.ndarray, limits: JointLimits) -> np.ndarray:
     """Clamp per-joint torques to actuator-safe magnitudes.
 
     Symmetric clamp around 0 (electric motors / gearboxes don't care about sign
-    for damage purposes).
+    for damage purposes). Non-finite values (NaN, Inf) are zeroed.
     """
     if torques.shape != (len(limits.torque_max),):
         raise ValueError(
             f"torques shape {torques.shape} does not match "
             f"joint count {len(limits.torque_max)}"
         )
+    if not np.all(np.isfinite(torques)):
+        return np.zeros_like(torques)
     cap = np.asarray(limits.torque_max, dtype=torques.dtype)
     return np.clip(torques, -cap, cap)
 
@@ -83,20 +85,24 @@ def check_joint_states(
     """Return (ok, message). Used by the watchdog to decide on shutdown.
 
     ok=False means the joint state violates limits — the watchdog should zero
-    the command bus.
+    the command bus. NaN and Inf values are always treated as violations.
     """
     n = len(limits.torque_max)
     if len(q) != n or len(v) != n:
         return False, f"state length mismatch (q={len(q)}, v={len(v)}, expected {n})"
 
+    q_arr = np.asarray(q, dtype=np.float64)
+    v_arr = np.asarray(v, dtype=np.float64)
+
+    if not (np.all(np.isfinite(q_arr)) and np.all(np.isfinite(v_arr))):
+        return False, f"non-finite state (NaN/Inf): q={q_arr.tolist()}, v={v_arr.tolist()}"
+
     pos_min = np.asarray(limits.position_min)
     pos_max = np.asarray(limits.position_max)
-    q_arr = np.asarray(q)
     if np.any(q_arr < pos_min) or np.any(q_arr > pos_max):
         return False, f"joint position out of range: q={q_arr.tolist()}"
 
     vel_max = np.asarray(limits.velocity_max)
-    v_arr = np.asarray(v)
     if np.any(np.abs(v_arr) > vel_max):
         return False, f"joint velocity out of range: v={v_arr.tolist()}"
     return True, "ok"

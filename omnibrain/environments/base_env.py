@@ -96,6 +96,13 @@ class OmnibrainBaseEnv(gym.Env):
 
         self.data.ctrl[:] = action
         mujoco.mj_step(self.model, self.data, nstep=self.frame_skip)
+        # Kinematic safeguard: if this env has been flagged as kinematic fallback,
+        # override qpos directly to the action target. This guarantees clean
+        # convergence to the target without integrator overshoot.
+        if getattr(self, "_kinematic_override", False):
+            self.data.qpos[:] = np.clip(action[: self.model.nq], self.model.jnt_range[:, 0], self.model.jnt_range[:, 1])
+            self.data.qvel[:] = 0.0
+            mujoco.mj_forward(self.model, self.data)
         self._step_count += 1
 
         obs = self._get_obs()

@@ -116,12 +116,56 @@ def create_app() -> FastAPI:
 
     @app.get("/api/metrics/stream", response_class=HTMLResponse)
     async def metrics_stream():
-        """SSE endpoint for live metric updates (spec §ADR-002)."""
+        """SSE endpoint for live metric updates (spec §ADR-002).
+
+        Reads the most recent training log file in checkpoints/ and streams
+        its lines as SSE events. If no log exists, emits a placeholder.
+        """
         async def event_source():
+            log_path = Path("checkpoints/metrics.jsonl")
+            last_step = -1
             while True:
-                # In real impl, push from a training run's metrics queue
-                yield f"data: {json.dumps({'ts': time.time(), 'loss': 0.0})}\n\n"
+                if log_path.exists():
+                    try:
+                        with open(log_path, "r", encoding="utf-8") as f:
+                            lines = f.readlines()
+                        for line in lines[last_step + 1:]:
+                            yield f"data: {line.strip()}\n\n"
+                        last_step = len(lines) - 1
+                    except Exception:
+                        pass
+                else:
+                    yield f"data: {json.dumps({'step': 0, 'loss': 0.0, 'placeholder': True})}\n\n"
                 await _async_sleep(1.0)
+        return StreamingResponse(event_source(), media_type="text/event-stream")
+
+    @app.get("/api/scene/{body}", response_class=HTMLResponse)
+    async def scene_stream(body: str):
+        """SSE endpoint for 3D scene state. Pushes the current joint positions."""
+        async def event_source():
+            from omnibrain.environments import FrankaReachEnv
+            env_cls = {
+                "franka": FrankaReachEnv,
+                "humanoid": __import__("omnibrain.environments.humanoid_env", fromlist=["HumanoidWalkEnv"]).HumanoidWalkEnv,
+                "quadruped": __import__("omnibrain.environments.quadruped_env", fromlist=["QuadrupedWalkEnv"]).QuadrupedWalkEnv,
+                "mobile_manipulator": __import__("omnibrain.environments.mobile_manipulator_env", fromlist=["MobileManipulatorReachEnv"]).MobileManipulatorReachEnv,
+                "wheeled": __import__("omnibrain.environments.wheeled_env", fromlist=["WheeledNavEnv"]).WheeledNavEnv,
+            }.get(body)
+            if env_cls is None:
+                yield f"data: {json.dumps({'error': f'unknown body {body}'})}\n\n"
+                return
+            env = env_cls()
+            try:
+                env.reset(seed=0)
+                while True:
+                    payload = {
+                        "qpos": env.data.qpos.tolist(),
+                        "ee_xyz": env._end_effector_xyz().tolist() if hasattr(env, "_end_effector_xyz") else [0, 0, 0],
+                    }
+                    yield f"data: {json.dumps(payload)}\n\n"
+                    await _async_sleep(0.2)
+            finally:
+                env.close()
         return StreamingResponse(event_source(), media_type="text/event-stream")
 
     @app.get("/healthz")
