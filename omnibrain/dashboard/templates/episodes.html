@@ -36,12 +36,27 @@
   <h2>Live loss plot</h2>
   <canvas id="loss-chart" width="720" height="200"
           style="width: 100%; max-width: 720px; background: #f7f7f7; border-radius: 6px;"></canvas>
+  <table id="loss-table" style="margin-top: 12px; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+    <thead>
+      <tr style="border-bottom: 1px solid #1a1a1a;">
+        <th style="text-align: left; padding: 4px 12px;">step</th>
+        <th style="text-align: right; padding: 4px 12px;">loss</th>
+        <th style="text-align: right; padding: 4px 12px;">timestamp</th>
+      </tr>
+    </thead>
+    <tbody id="loss-tbody"></tbody>
+  </table>
   <script>
     (function() {
       const c = document.getElementById('loss-chart');
       const ctx = c.getContext('2d');
+      const tbody = document.getElementById('loss-tbody');
       const data = [];
       const W = c.width, H = c.height;
+      function fmtTs(t) {
+        const d = new Date(t * 1000);
+        return d.toLocaleTimeString();
+      }
       function draw() {
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = '#1a1a1a';
@@ -61,14 +76,26 @@
         });
         ctx.stroke();
       }
+      function updateTable(d) {
+        if (data.length > 12) data.shift();
+        tbody.innerHTML = data.slice().reverse().map(pt => {
+          const cls = pt.step % 2 === 0 ? '#f7f7f7' : '#ffffff';
+          return `<tr style="background: ${cls};">
+            <td style="padding: 4px 12px;">${pt.step}</td>
+            <td style="padding: 4px 12px; text-align: right;">${pt.loss.toFixed(6)}</td>
+            <td style="padding: 4px 12px; text-align: right;">${fmtTs(pt.ts)}</td>
+          </tr>`;
+        }).join('');
+      }
       const es = new EventSource('/api/metrics/stream');
       es.onmessage = (e) => {
         try {
           const d = JSON.parse(e.data);
           if (typeof d.loss === 'number') {
-            data.push(d.loss);
+            data.push(d);
             if (data.length > 200) data.shift();
             draw();
+            updateTable(d);
           }
         } catch (_) {}
       };

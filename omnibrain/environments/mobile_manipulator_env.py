@@ -19,6 +19,9 @@ from omnibrain.evaluation.metrics import reach_success
 _FALLBACK_XML = """
 <mujoco>
   <option timestep="0.01" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+  </visual>
   <worldbody>
     <light pos="0 0 2"/>
     <geom type="plane" size="3 3 0.1" rgba=".9 .9 .9 1" pos="0 0 0"/>
