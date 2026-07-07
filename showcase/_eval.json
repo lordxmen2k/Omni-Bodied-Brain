@@ -1,1 +1,0 @@
-{"function": "() => { document.querySelector('[data-scenario=\"reach_2link_success\"]').click(); const sb = document.getElementById('scrubber'); sb.value = 100; sb.dispatchEvent(new Event('input')); return '2link@end'; }"}

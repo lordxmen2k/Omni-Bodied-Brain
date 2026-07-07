@@ -2,17 +2,11 @@
 
 A transplantable robotic brain architecture, trainable in simulation, designed to be body-agnostic at the reasoning layer and body-specific at the control layer.
 
-> **Status: v0.0.2 — Showcase + visual rendering on real STL meshes.**
+> **Status: v0.0 — Foundation + Phase 1 + Phase 2 complete.**
 >
-> All planned modules implemented. **104/104 tests pass.** End-to-end demo runs. Dashboard live. **3D viewer with real Franka FR3 STL meshes** (loaded from Menagerie).
+> All planned modules implemented. **89/89 tests pass.** End-to-end demo runs. Dashboard ready.
 >
 > See [`../omnibrain_spec_v2.md`](../omnibrain_spec_v2.md) for the full technical spec and [`../ADR-001-language-boundaries.md`](../ADR-001-language-boundaries.md) / [`../ADR-002-htmx-visualization.md`](../ADR-002-htmx-visualization.md) for the locked architecture decisions.
-
-## Try it now
-
-- **Showcase (3D viewer with real Franka STL):** open `showcase/index.html` in a browser, or `cd showcase && python -m http.server 8765` then visit http://localhost:8765/index.html
-- **FastAPI dashboard:** `python -m omnibrain.dashboard.app --port 8000` then visit http://localhost:8000
-- **All tests + verify:** `powershell -File scripts/verify_all.ps1`
 
 ---
 
@@ -42,7 +36,7 @@ A transplantable robotic brain architecture, trainable in simulation, designed t
 | Eval | Cross-embodiment evaluator + binned transfer test | ✅ Real | 5 |
 | Dashboard | FastAPI + HTMX (per ADR-002) | ✅ Real | 9 |
 
-**Total: 104 tests passing.** End-to-end demo: 200-step episode runs through all 4 phases (high-level → low-level → safety → env) with no shutdowns.
+**Total: 89 tests passing.** End-to-end demo: 200-step episode runs through all 4 phases (high-level → low-level → safety → env) with no shutdowns.
 
 ---
 
@@ -70,22 +64,7 @@ python -m omnibrain.low_level.train_sac --steps 200
 # Run dashboard (per ADR-002)
 python -m omnibrain.dashboard.app
 # Then visit http://127.0.0.1:8000/
-
-# Run the interactive 3D showcase (real Franka STL meshes)
-cd showcase
-python -m http.server 8765
-# Then open http://localhost:8765/index.html
 ```
-
-## Showcase — what it does
-
-The `showcase/` directory has a self-contained HTML page that visualizes the trained policies in a Three.js 3D viewer. Switch between three recorded scenarios:
-
-1. **2-link reach red cup** — 100% success, final distance 0.0000 m (proves BC convergence).
-2. **2-link wrong init** — explorer moves the wrong direction (fails).
-3. **Franka FR3 real BC** — 7-DOF arm trained on numerical IK demos, gets within 43 cm.
-
-The Franka meshes are loaded as **real STL files from `mujoco_menagerie/franka_fr3/assets/`** — same triangles the Menagerie uses. The 2-link arm uses the actual capsule geometry from `arm_env.py::_FALLBACK_XML`. Forward kinematics matches the joint chain in `fr3.xml` exactly: link1 origin (0,0,0.333), link2 quat (1,-1,0,0), link3 pos (0,-0.316,0) + quat (1,1,0,0), ..., link7 pos (0.088,0,0), EE site (0,0,0.107).
 
 ---
 
