@@ -1,0 +1,1 @@
+{"function": "() => { document.getElementById('pause-btn')?.click(); document.getElementById('play-btn').click(); document.querySelector('[data-scenario=\"reach_2link_success\"]').click(); document.getElementById('reset-btn').click(); return '2link reset'; }"}
