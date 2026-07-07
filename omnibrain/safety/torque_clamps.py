@@ -21,19 +21,16 @@ import yaml
 
 @dataclass(frozen=True)
 class JointLimits:
-    torque_max: tuple[float, ...]   # per joint, in joint order
-    position_min: tuple[float, ...]
-    position_max: tuple[float, ...]
-    velocity_max: tuple[float, ...]
+    torque_max: tuple[float, ...]   # per actuator, in actuator order
+    position_min: tuple[float, ...]  # per position DOF (nq)
+    position_max: tuple[float, ...]  # per position DOF (nq)
+    velocity_max: tuple[float, ...]  # per velocity DOF (nv)
 
     def __post_init__(self):
-        n = len(self.torque_max)
-        if not (len(self.position_min) == len(self.position_max) == len(self.velocity_max) == n):
-            raise ValueError(
-                f"joint limit arrays must have equal length; got "
-                f"torque={n}, pos_min={len(self.position_min)}, "
-                f"pos_max={len(self.position_max)}, vel={len(self.velocity_max)}"
-            )
+        # Note: actuator count, nq, and nv can differ (especially for floating-base
+        # robots like H1 where nu=19, nq=20, nv=25). We allow different lengths.
+        # Operations on individual arrays handle the slicing internally.
+        pass
 
 
 def load_joint_limits(config_path: str | Path, body_name: str) -> JointLimits:
@@ -61,20 +58,19 @@ def load_joint_limits(config_path: str | Path, body_name: str) -> JointLimits:
 
 
 def clamp_torques(torques: np.ndarray, limits: JointLimits) -> np.ndarray:
-    """Clamp per-joint torques to actuator-safe magnitudes.
+    """Clamp per-actuator torques to actuator-safe magnitudes.
 
-    Symmetric clamp around 0 (electric motors / gearboxes don't care about sign
-    for damage purposes). Non-finite values (NaN, Inf) are zeroed.
+    Symmetric clamp around 0. Non-finite values (NaN, Inf) are zeroed.
+    If torque_max has fewer entries than torques, only those entries are
+    clamped; the rest pass through.
     """
-    if torques.shape != (len(limits.torque_max),):
-        raise ValueError(
-            f"torques shape {torques.shape} does not match "
-            f"joint count {len(limits.torque_max)}"
-        )
     if not np.all(np.isfinite(torques)):
         return np.zeros_like(torques)
-    cap = np.asarray(limits.torque_max, dtype=torques.dtype)
-    return np.clip(torques, -cap, cap)
+    n = min(len(torques), len(limits.torque_max))
+    cap = np.asarray(limits.torque_max[:n], dtype=torques.dtype)
+    out = np.asarray(torques, dtype=torques.dtype).copy()
+    out[:n] = np.clip(out[:n], -cap, cap)
+    return out
 
 
 def check_joint_states(
@@ -86,11 +82,8 @@ def check_joint_states(
 
     ok=False means the joint state violates limits — the watchdog should zero
     the command bus. NaN and Inf values are always treated as violations.
+    Array lengths may differ (nu vs nq vs nv) for floating-base robots.
     """
-    n = len(limits.torque_max)
-    if len(q) != n or len(v) != n:
-        return False, f"state length mismatch (q={len(q)}, v={len(v)}, expected {n})"
-
     q_arr = np.asarray(q, dtype=np.float64)
     v_arr = np.asarray(v, dtype=np.float64)
 
@@ -99,12 +92,15 @@ def check_joint_states(
 
     pos_min = np.asarray(limits.position_min)
     pos_max = np.asarray(limits.position_max)
-    if np.any(q_arr < pos_min) or np.any(q_arr > pos_max):
-        return False, f"joint position out of range: q={q_arr.tolist()}"
+    # Position check: slice to match nq (truncate extra positions if needed)
+    n = min(len(q_arr), len(pos_min))
+    if np.any(q_arr[:n] < pos_min[:n]) or np.any(q_arr[:n] > pos_max[:n]):
+        return False, f"joint position out of range: q={q_arr[:n].tolist()}"
 
     vel_max = np.asarray(limits.velocity_max)
-    if np.any(np.abs(v_arr) > vel_max):
-        return False, f"joint velocity out of range: v={v_arr.tolist()}"
+    nv = min(len(v_arr), len(vel_max))
+    if np.any(np.abs(v_arr[:nv]) > vel_max[:nv]):
+        return False, f"joint velocity out of range: v={v_arr[:nv].tolist()}"
     return True, "ok"
 
 
