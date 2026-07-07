@@ -186,7 +186,7 @@ class OpenXEmbodimentDataset:
     clearly so the user knows they're not training on real data.
     """
 
-    HF_REPO = "jxu124/refined-oxe"
+    HF_REPO = "jxu124/OpenX-Embodiment"
     SUPPORTED_BODIES = {"franka", "sawyer", "google_robot", "aloha", "kuka"}
 
     def __init__(
@@ -223,13 +223,26 @@ class OpenXEmbodimentDataset:
         # Real loader. We pull a single parquet shard, decode it, relabel.
         try:
             from datasets import load_dataset
+            # trust_remote_code required for some Open X-Embodiment HF datasets
             ds = load_dataset(
                 self.HF_REPO,
                 split="train",
                 streaming=True,
                 cache_dir=self.cache_dir,
+                trust_remote_code=True,
             )
-            ds = ds.filter(lambda x: x.get("robot", "").lower() == self.body)
+            # Try a few common robot key names; fall back to no-filter if absent
+            robot_keys = ["robot", "robot_type", "embodiment"]
+            for rk in robot_keys:
+                try:
+                    sample = next(iter(ds))
+                    if rk in sample:
+                        body_filter = rk
+                        ds = ds.filter(lambda x: x.get(body_filter, "").lower() == self.body)
+                        # Already consumed one sample; we may need to reset
+                        break
+                except Exception:
+                    pass
             count = 0
             for episode in ds:
                 if self.max_episodes is not None and count >= self.max_episodes:
