@@ -82,6 +82,10 @@ class OmnibrainBaseEnv(gym.Env):
         self._build_scene()
         if self.model is None or self.data is None:
             raise RuntimeError("subclass did not initialise model/data")
+        # Some Menagerie bodies have initial qpos=0 which violates joint limits.
+        # Subclasses can opt into safe init via _init_to_safe_state().
+        if hasattr(self, "_init_to_safe_state"):
+            self._init_to_safe_state()
         self._step_count = 0
         return self._get_obs(), self._get_info()
 

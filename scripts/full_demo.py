@@ -25,6 +25,7 @@ import time
 
 import numpy as np
 import torch
+import mujoco
 
 from omnibrain.environments import FrankaReachEnv
 from omnibrain.evaluation.cross_embodiment import CrossEmbodimentEvaluator
@@ -44,12 +45,19 @@ from omnibrain.utils.logging import setup_logging
 from omnibrain.utils.reproducibility import seed_everything
 
 
-FRANKA_LIMITS = JointLimits(
-    torque_max=(50.0, 50.0),
-    position_min=(-3.14, -2.5),
-    position_max=(3.14, 2.5),
-    velocity_max=(10.0, 10.0),
-)
+def _build_watchdog_from_env(env):
+    """Build a watchdog with limits matching the actual env's nu/nq/nv.
+
+    This adapts to whatever Franka variant the env loaded (Menagerie real
+    Franka vs 2-link fallback) so the demo works in both cases.
+    """
+    nu = env.model.nu
+    return JointLimits(
+        torque_max=tuple([50.0] * nu),
+        position_min=tuple(env.model.jnt_range[:, 0]),
+        position_max=tuple(env.model.jnt_range[:, 1]),
+        velocity_max=tuple([10.0] * env.model.nv),
+    )
 
 
 def main():
@@ -76,16 +84,23 @@ def main():
     logger.info("=== Phase 2: Low-level controller ===")
     env = FrankaReachEnv(target_xyz=(0.5, 0.0, 0.3))
     env.reset(seed=42)
+    # Real Menagerie Franka has initial qpos=0 which violates joint 4 range.
+    # Snap to the model's keyframe 0 so the watchdog has a valid state to gate.
+    if getattr(env, "_using_fallback", True) is False and env.model.nkey > 0:
+        env.data.qpos[:] = env.model.key_qpos[0]
+        env.data.qvel[:] = 0.0
+        mujoco.mj_forward(env.model, env.data)
     proprio_dim = env.model.nq + env.model.nv
     subgoal_dim = 10
     action_dim = env.action_space.shape[0]
     controller = LowLevelController(proprio_dim, subgoal_dim, action_dim)
     logger.info("low-level controller params: %d", controller.param_count())
 
-    # 4. Build safety watchdog
+    # 4. Build safety watchdog (limits derived from the actual env)
     logger.info("=== Phase 3: Safety layer ===")
-    watchdog = Watchdog(FRANKA_LIMITS, WatchdogConfig(collision_check=False))
-    logger.info("watchdog armed: torque_max=%s", FRANKA_LIMITS.torque_max)
+    env_limits = _build_watchdog_from_env(env)
+    watchdog = Watchdog(env_limits, WatchdogConfig(collision_check=False))
+    logger.info("watchdog armed: torque_max=%s, n_joints=%d", env_limits.torque_max, len(env_limits.torque_max))
 
     # 5. Run an episode using the evaluator
     logger.info("=== Phase 4: End-to-end episode ===")

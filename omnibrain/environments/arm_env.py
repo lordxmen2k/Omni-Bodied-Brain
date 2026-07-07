@@ -132,6 +132,19 @@ class FrankaReachEnv(OmnibrainBaseEnv):
             )
         self._target_xyz = self.target_xyz.copy()
 
+    def _init_to_safe_state(self):
+        """For Menagerie models, the initial qpos=0 may violate joint limits.
+
+        Snap to keyframe 0 if available, which is the model's home pose.
+        """
+        if self._using_fallback:
+            return  # fallback's qpos=0 is always in range
+        if self.model.nkey > 0:
+            self.data.qpos[:] = self.model.key_qpos[0]
+            self.data.qvel[:] = 0.0
+            import mujoco as _mj
+            _mj.mj_forward(self.model, self.data)
+
     def _reward(self, action):
         ee = self._end_effector_xyz()
         dist = float(np.linalg.norm(ee - self._target_xyz))
