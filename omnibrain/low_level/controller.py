@@ -17,11 +17,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-def _mlp(in_dim: int, hidden: int, out_dim: int, n_layers: int = 3) -> nn.Sequential:
+def _mlp(in_dim: int, hidden: int, out_dim: int, n_layers: int = 3, dropout: float = 0.0) -> nn.Sequential:
     layers = []
     d = in_dim
     for _ in range(max(n_layers - 1, 1)):
         layers += [nn.Linear(d, hidden), nn.GELU()]
+        if dropout > 0:
+            layers += [nn.Dropout(dropout)]
         d = hidden
     layers += [nn.Linear(d, out_dim)]
     return nn.Sequential(*layers)
@@ -42,6 +44,7 @@ class LowLevelController(nn.Module):
         hidden: int = 256,
         log_std_min: float = -5.0,
         log_std_max: float = 2.0,
+        dropout: float = 0.0,
     ):
         super().__init__()
         self.proprio_dim = proprio_dim
@@ -51,8 +54,7 @@ class LowLevelController(nn.Module):
         self.log_std_max = log_std_max
 
         in_dim = proprio_dim + subgoal_dim
-        # trunk outputs `hidden` features; mean/log_std heads project to action_dim
-        self.trunk = _mlp(in_dim, hidden, hidden, n_layers=3)
+        self.trunk = _mlp(in_dim, hidden, hidden, n_layers=3, dropout=dropout)
         self.mean_head = nn.Linear(hidden, action_dim)
         self.log_std_head = nn.Linear(hidden, action_dim)
 
