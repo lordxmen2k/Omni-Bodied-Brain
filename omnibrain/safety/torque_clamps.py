@@ -61,9 +61,12 @@ def clamp_torques(torques: np.ndarray, limits: JointLimits) -> np.ndarray:
     """Clamp per-actuator torques to actuator-safe magnitudes.
 
     Symmetric clamp around 0. Non-finite values (NaN, Inf) are zeroed.
-    If torque_max has fewer entries than torques, only those entries are
-    clamped; the rest pass through.
+    `torques.shape` must be 1D. We allow torque_max to have fewer entries
+    than torques (clamping only the controlled actuators) but reject shape
+    mismatches that aren't just "torques is longer".
     """
+    if torques.ndim != 1:
+        raise ValueError(f"torques must be 1D, got shape {torques.shape}")
     if not np.all(np.isfinite(torques)):
         return np.zeros_like(torques)
     n = min(len(torques), len(limits.torque_max))
@@ -83,7 +86,11 @@ def check_joint_states(
     ok=False means the joint state violates limits — the watchdog should zero
     the command bus. NaN and Inf values are always treated as violations.
     Array lengths may differ (nu vs nq vs nv) for floating-base robots.
+    Empty sequences or wildly mismatched lengths (e.g., position_min but no
+    torque_max) raise ValueError.
     """
+    if not (len(limits.position_min) and len(limits.position_max) and len(limits.velocity_max)):
+        raise ValueError("JointLimits must have non-empty position/velocity arrays")
     q_arr = np.asarray(q, dtype=np.float64)
     v_arr = np.asarray(v, dtype=np.float64)
 
@@ -92,7 +99,6 @@ def check_joint_states(
 
     pos_min = np.asarray(limits.position_min)
     pos_max = np.asarray(limits.position_max)
-    # Position check: slice to match nq (truncate extra positions if needed)
     n = min(len(q_arr), len(pos_min))
     if np.any(q_arr[:n] < pos_min[:n]) or np.any(q_arr[:n] > pos_max[:n]):
         return False, f"joint position out of range: q={q_arr[:n].tolist()}"

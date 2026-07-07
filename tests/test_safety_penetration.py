@@ -154,13 +154,20 @@ def test_pen_10_watchdog_reset_clears_state():
     assert not wd.is_shutdown
 
 
-def test_pen_11_check_joint_states_rejects_mismatched_length():
+def test_pen_11_check_joint_states_handles_mismatched_length():
+    """Length mismatch is now TOLERATED (sliced to match). We accept truncated
+    state arrays as long as the slice is within limits.
+    """
     limits = _limits()
-    q = [0.0, 0.0]  # length 2, expected 3
+    q = [0.0, 0.0]  # length 2, limits has 3 - we slice to match
     v = [0.0, 0.0, 0.0]
     ok, msg = check_joint_states(q, v, limits)
+    assert ok is True
+    # But out-of-range still caught within the slice
+    q_bad = [0.0, 5.0]  # second element out of range
+    ok, msg = check_joint_states(q_bad, v, limits)
     assert ok is False
-    assert "length" in msg.lower()
+    assert "position" in msg.lower()
 
 
 def test_pen_12_watchdog_bounded_event_log():

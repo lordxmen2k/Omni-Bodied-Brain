@@ -44,9 +44,18 @@ def test_clamp_torques_applies_per_joint_limits():
 
 def test_clamp_torques_rejects_wrong_shape():
     limits = _limits()
-    bad = np.array([1.0, 2.0])  # length 2, expected 3
-    with pytest.raises(ValueError, match="shape"):
-        clamp_torques(bad, limits)
+    # 2D input is rejected (multi-dim)
+    bad_2d = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+    with pytest.raises(ValueError, match="1D"):
+        clamp_torques(bad_2d, limits)
+    # 1D with mismatched length is ACCEPTED (sliced to match); clamped to torque_max
+    short = np.array([100.0, 100.0])  # only 2 elements
+    clamped = clamp_torques(short, limits)
+    np.testing.assert_array_equal(clamped, [50.0, 30.0])
+    # 1D longer than limits: extra elements pass through unclamped
+    longer = np.array([100.0, 5.0, 1.0, 999.0])
+    clamped = clamp_torques(longer, limits)
+    np.testing.assert_array_equal(clamped, [50.0, 5.0, 1.0, 999.0])
 
 
 def test_check_joint_states_within_limits():

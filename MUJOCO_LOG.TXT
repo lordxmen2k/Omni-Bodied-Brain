@@ -41861,3 +41861,2997 @@ WARNING: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Ti
 Mon Jul  6 20:30:41 2026
 WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
 
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:43 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:44 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:01:45 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:46 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:47 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:02:48 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:21 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:22 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QPOS at DOF 0. The simulation is unstable. Time = 0.0100.
+
+WARNING Tue Jul  7 11:04:23 2026: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0000.
+
