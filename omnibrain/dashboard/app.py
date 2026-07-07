@@ -112,6 +112,9 @@ def create_app() -> FastAPI:
 
     @app.get("/episodes", response_class=HTMLResponse)
     async def episodes(request: Request, body: str = "franka"):
+        valid = {"franka", "humanoid", "quadruped", "mobile_manipulator", "wheeled"}
+        if body not in valid:
+            return HTMLResponse(f"<p>Unknown body {body!r}</p>", status_code=400)
         return templates.TemplateResponse(
             request, "episodes.html",
             {"title": f"Episodes — {body}", "body": body, "obs_keys": ["proprioception", "target_xyz", "ee_xyz"]},
