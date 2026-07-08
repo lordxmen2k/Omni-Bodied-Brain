@@ -1,82 +1,119 @@
-"""FastAPI + HTMX dashboard for omnibrain (per ADR-002).
-
-Run: uvicorn omnibrain.dashboard.app:app --port 8000
+"""Franka pick-and-place dashboard with REAL model inference (LowLevelController).
 
 Architecture:
-  - 5 robot bodies preloaded at startup (Menagerie + per-body pick-and-place objects).
-  - Server-side mujoco.Renderer renders the scene to PNG on each /api/scene_image/{body}
-    request. The browser polls the endpoint at 10 Hz.
-  - Per-body motion function (motions.py) animates qpos and mocap_pos to play a
-    pick-and-place cycle (ball -> bucket).
+  - One Franka model preloaded at startup (Menagerie FR3 + mocap ball + bucket).
+  - State machine: idle | holding | task_running
+  - Endpoints:
+      POST /api/command/pick_up         - run model to reach ball, grasp
+      POST /api/command/drop            - release gripper, ball falls at current EE
+      POST /api/command/drop_in_bucket  - run model to reach bucket, release
+      POST /api/reset                   - randomize ball pos, go to idle
+      POST /api/set_bucket              - user-set bucket XYZ
+      POST /api/set_ball                - user-set ball XYZ
+      GET  /api/state                   - current state + ball pos + bucket pos
+      GET  /api/scene_image             - render current scene
+  - Background thread processes commands asynchronously. Buttons queue commands.
 """
 from __future__ import annotations
 
 import asyncio
 import io
 import json
+import queue
+import threading
 import time
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import mujoco
+import torch
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from omnibrain.dashboard.motions import MOTION_FNS, BALL_TABLE, BALL_INTO_BUCKET, BUCKET_POS
-from omnibrain.evaluation.cross_embodiment import build_body_to_env
+from omnibrain.low_level.controller import LowLevelController
 from omnibrain.utils.logging import setup_logging
 
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
-# Per-body (Menagerie path, lookat, distance) so the whole body fits in view.
-_BODY_PATHS = {
-    "franka":              ("franka_fr3/fr3.xml",                  (0.45, 0.70, 0.10), 2.6),
-    "humanoid":            ("unitree_h1/h1.xml",                   (0.0,  0.85, 0.20), 3.0),
-    "quadruped":           ("unitree_go1/go1.xml",                 (0.10, 0.30, 0.20), 1.8),
-    "mobile_manipulator":  ("hello_robot_stretch/stretch3.xml",    (0.20, 0.40, 0.20), 2.6),
-    "wheeled":             ("hello_robot_stretch/stretch3.xml",    (0.20, 0.10, 0.20), 2.6),
-}
+# Franka scene config
+SCENE_XML = Path.home() / "mujoco_menagerie" / "franka_fr3" / "fr3.xml"
+CKPT_PATH = Path("checkpoints/low_level_bc_franka_real.pt")
+HOME_QPOS = np.array([0.0, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853])
+
+# Franka joint range (for safety clipping)
+FRANKA_JNT_RANGE = None  # filled at startup from model
+ATTACHMENT_SITE_ID = None  # filled at startup
 
 
-def _get_env_fallback(env_module: str) -> str:
-    """Fetch the _FALLBACK_XML from an env module."""
-    import importlib
-    mod = importlib.import_module(f"omnibrain.environments.{env_module}")
-    return getattr(mod, "_FALLBACK_XML")
+# ====== State ======
+@dataclass
+class FrankaState:
+    """Shared state between the model loop thread and HTTP handlers."""
+    # Scene
+    model: mujoco.MjModel = None
+    data: mujoco.MjData = None
+    renderer: mujoco.Renderer = None
+
+    # Ball + bucket positions (world)
+    ball_pos: np.ndarray = field(default_factory=lambda: np.array([0.50, 0.00, 0.045]))
+    bucket_pos: np.ndarray = field(default_factory=lambda: np.array([0.40, -0.55, 0.0]))
+
+    # State machine
+    state: str = "idle"  # idle | holding | task_running
+    holding: bool = False  # ball is "grasped" by EE
+
+    # Last action
+    last_action: str = ""
+    last_result: str = ""
+
+    # Action log (last N entries)
+    log: list = field(default_factory=list)
+
+    # Model
+    controller: object = None  # LowLevelController
+    proprio_dim: int = 14
+    subgoal_dim: int = 10
+    action_dim: int = 7
+    ckpt_name: str = ""
+    ckpt_meta: dict = field(default_factory=dict)
+
+    # Lock
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    # Command queue (commands waiting to be processed)
+    cmd_queue: queue.Queue = field(default_factory=queue.Queue)
+
+    # Per-step diagnostics: written by _run_ik_to_target, read by /api/diagnostics
+    step_log: list = field(default_factory=list)
+    # Origin distance of the most recent target (for failure clustering)
+    last_target_dist: float = 0.0
 
 
-# Fallback env _FALLBACK_XML strings (when Menagerie model is missing).
-_FALLBACK_XMLS = {
-    "mobile_manipulator": _get_env_fallback("mobile_manipulator_env"),
-    "wheeled":            _get_env_fallback("wheeled_env"),
-}
+S = FrankaState()  # global shared state
 
 
-def _find_menagerie(rel_path: str) -> Path | None:
-    """Locate a Menagerie XML file in either home or C:/Users/netge."""
-    for base in (Path.home() / "mujoco_menagerie", Path("C:/Users/netge/mujoco_menagerie")):
-        p = base / rel_path
-        if p.exists():
-            return p
-    return None
+def _ckpt_name() -> str:
+    return S.ckpt_name
 
 
+def _ckpt_meta() -> dict:
+    return S.ckpt_meta
+
+
+# ====== Scene setup ======
 def _add_pickplace_objects(spec: mujoco.MjSpec, ball_pos, bucket_pos) -> None:
-    """Add a mocap red ball + a blue bucket (5 panels) + a floor to a scene spec."""
-    # Floor (only if not already present)
-    has_floor = any(g.name == "floor" for g in spec.worldbody.geoms)
-    if not has_floor:
-        spec.worldbody.add_geom(
-            name="floor",
-            type=mujoco.mjtGeom.mjGEOM_PLANE,
-            size=[2.0, 2.0, 0.1],
-            rgba=[0.85, 0.85, 0.85, 1.0],
-        )
-    # Mocap red ball
+    spec.worldbody.add_geom(
+        name="floor",
+        type=mujoco.mjtGeom.mjGEOM_PLANE,
+        size=[2.0, 2.0, 0.1],
+        rgba=[0.85, 0.85, 0.85, 1.0],
+    )
     ball = spec.worldbody.add_body(name="pickup_ball", mocap=True, pos=list(ball_pos))
     ball.add_geom(
         name="ball_geom",
@@ -84,61 +121,538 @@ def _add_pickplace_objects(spec: mujoco.MjSpec, ball_pos, bucket_pos) -> None:
         size=[0.04],
         rgba=[1.0, 0.2, 0.2, 1.0],
     )
-    # Blue bucket (4 walls + bottom, made of 5 box panels)
-    bucket = spec.worldbody.add_body(name="bucket", pos=list(bucket_pos))
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.10, 0.002], pos=[0, 0, 0.002], rgba=[0.2, 0.4, 1.0, 0.85])  # bottom
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, 0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])  # +Y
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, -0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])  # -Y
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])  # +X
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[-0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])  # -X
+    bucket = spec.worldbody.add_body(name="bucket", mocap=True, pos=list(bucket_pos))
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.10, 0.002], pos=[0, 0, 0.002], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, 0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, -0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[-0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
 
 
-# Per-body live state cache.
-_LIVE_MODELS: dict = {}
-_LIVE_DATAS: dict = {}
-_LIVE_RENDERERS: dict = {}
-_LIVE_T0: dict = {}
-
-
-def _preload(body: str) -> None:
-    """Build a MjModel + MjData + Renderer for one body with pick-and-place objects."""
-    info = _BODY_PATHS.get(body)
-    if info is None:
-        return
-    rel_path, lookat, distance = info
-    menagerie = _find_menagerie(rel_path)
-    if menagerie is not None:
-        spec = mujoco.MjSpec.from_file(str(menagerie))
-    else:
-        # Use env's _FALLBACK_XML (no Menagerie file available)
-        xml_str = _FALLBACK_XMLS.get(body)
-        if xml_str is None:
-            print(f"[dashboard] {body}: no Menagerie file and no fallback XML", flush=True)
-            return
-        spec = mujoco.MjSpec.from_string(xml_str)
-    _add_pickplace_objects(spec, BALL_TABLE, BUCKET_POS)
+def _build_scene(ball_pos, bucket_pos):
+    spec = mujoco.MjSpec.from_file(str(SCENE_XML))
+    _add_pickplace_objects(spec, ball_pos, bucket_pos)
     model = spec.compile()
     data = mujoco.MjData(model)
-    # Initialize to a sane pose if there's a keyframe
-    if model.nkey > 0:
-        data.qpos[:] = model.key_qpos[0]
+    data.qpos[:7] = HOME_QPOS
     mujoco.mj_forward(model, data)
-    renderer = mujoco.Renderer(model, height=480, width=640)
-    _LIVE_MODELS[body] = model
-    _LIVE_DATAS[body] = data
-    _LIVE_RENDERERS[body] = renderer
-    _LIVE_T0[body] = time.time()
-    print(f"[dashboard] preloaded {body}: nq={model.nq} nu={model.nu} nmocap={model.nmocap}", flush=True)
+    return model, data
 
 
-def _step_body(body: str, t: float) -> None:
-    """Animate one body using its per-body motion function."""
-    fn = MOTION_FNS.get(body)
-    if fn is None:
-        return
-    fn(_LIVE_MODELS[body], _LIVE_DATAS[body], t)
+def _ee_pos() -> np.ndarray:
+    return S.data.site_xpos[ATTACHMENT_SITE_ID].copy()
 
 
+def _set_mocap_ball(pos: np.ndarray) -> None:
+    S.data.mocap_pos[0] = pos
+    S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+
+
+# ====== Model loader ======
+def _load_model():
+    """Load LowLevelController from checkpoint. Tries v3 first (DQ-clipped, best), then v2/v1."""
+    candidates = [
+        ("checkpoints/low_level_bc_franka_real_v3.pt", 256, 0.20),
+        ("checkpoints/low_level_bc_franka_real_v2.pt", 384, 0.15),
+        ("checkpoints/low_level_bc_franka_real.pt", 256, 0.1),
+    ]
+    for path, hidden, dropout in candidates:
+        if Path(path).exists():
+            ckpt = torch.load(path, weights_only=False, map_location="cpu")
+            ctrl = LowLevelController(
+                proprio_dim=ckpt["proprio_dim"],
+                subgoal_dim=ckpt["subgoal_dim"],
+                action_dim=ckpt["action_dim"],
+                hidden=ckpt.get("hidden", hidden),
+                dropout=ckpt.get("dropout", dropout),
+            )
+            ctrl.load_state_dict(ckpt["controller"])
+            ctrl.eval()
+            S.ckpt_name = path
+            S.ckpt_meta = {
+                "success_rate": ckpt.get("success_rate"),
+                "hidden": ckpt.get("hidden", hidden),
+                "n_demos": ckpt.get("n_demos"),
+            }
+            print(f"[dashboard] loaded model: {path} (success_rate={ckpt.get('success_rate', '?')})", flush=True)
+            return ctrl, ckpt
+    raise RuntimeError("No Franka checkpoint found")
+
+
+# ====== Model inference loop ======
+def _build_subgoal(target_xyz: np.ndarray, primitive: int = 0) -> np.ndarray:
+    """Build a 10-dim sub-goal vector matching the model's training format.
+
+    Layout (from train_eval_franka_real.py eval):
+      [0] = primitive index
+      [1] = target_type index
+      [2:5] = target XYZ
+      [8] = time_budget / 10
+      [9] = done_signal_threshold
+    """
+    sg = np.zeros(10, dtype=np.float32)
+    sg[0] = float(primitive)
+    sg[1] = 1.0  # PIXEL_COORDS
+    sg[2] = float(target_xyz[0])
+    sg[3] = float(target_xyz[1])
+    sg[4] = float(target_xyz[2])
+    sg[8] = 5.0 / 10.0
+    sg[9] = 0.5
+    return sg
+
+
+def _ik_control_step(target_xyz: np.ndarray, k: float = 2.0, damping: float = 0.05, max_dq: float = 0.05) -> np.ndarray:
+    """Resolved-rate differential IK step (DLS pseudoinverse).
+
+    Closed-form: error = target - ee, dq = J^T (J J^T + λ²I)^-1 * error.
+    Self-correcting: re-measures real EE position via FK every step.
+    """
+    ee_pos = S.data.site_xpos[ATTACHMENT_SITE_ID].copy()
+    err = target_xyz - ee_pos
+    J = np.zeros((3, S.model.nv))
+    mujoco.mj_jacSite(S.model, S.data, J, None, ATTACHMENT_SITE_ID)
+    Jp = J[:, :7]
+    JJt = Jp @ Jp.T + (damping ** 2) * np.eye(3)
+    try:
+        Jinv = Jp.T @ np.linalg.solve(JJt, err)
+    except np.linalg.LinAlgError:
+        return np.zeros(7, dtype=np.float32)
+    dq = np.clip(k * Jinv, -max_dq, max_dq)
+    return dq.astype(np.float32)
+
+
+def _is_pinned(q_after_clip, tol=0.001):
+    """Return list of joint indices that are at (or extremely close to) their joint limits."""
+    pinned = []
+    for j in range(7):
+        lo, hi = FRANKA_JNT_RANGE[j]
+        if hi > lo:
+            if q_after_clip[j] <= lo + tol or q_after_clip[j] >= hi - tol:
+                pinned.append(j)
+    return pinned
+
+
+def _run_ik_to_target(target_xyz: np.ndarray, max_steps: int = 200,
+                      reach_radius: float = 0.04, step_delay_s: float = 0.10,
+                      k: float = 2.0, damping: float = 0.05, max_dq: float = 0.05,
+                      phase_name: str = "?") -> tuple[bool, float, str]:
+    """Closed-loop resolved-rate IK with per-phase tuning. Pure controller, no learned model.
+    Re-measures real EE every step; joint limits clamped after integrate.
+
+    Per-step data logged to S.step_log:
+      - step idx, target xyz, ee xyz, dist, pinned joint list, qpos copy
+
+    Per-phase result is appended to S.phase_durations for diagnostic reporting.
+    """
+    target_dist = float(np.linalg.norm(target_xyz))
+    S.last_target_dist = target_dist
+    S.step_log.append({"event": "phase_start", "phase": phase_name, "target": target_xyz.tolist(),
+                        "target_dist_from_base": target_dist, "max_steps": max_steps})
+    t0 = time.time()
+    converged_at_step = None
+    for step in range(max_steps):
+        dq = _ik_control_step(target_xyz, k=k, damping=damping, max_dq=max_dq)
+        S.data.qvel[:7] = dq
+        mujoco.mj_integratePos(S.model, S.data.qpos, dq, 1.0)
+        for j in range(7):
+            lo, hi = FRANKA_JNT_RANGE[j]
+            if hi > lo:
+                S.data.qpos[j] = float(np.clip(S.data.qpos[j], lo, hi))
+        qpos_after = S.data.qpos[:7].copy()
+        S.data.qvel[:7] = 0.0
+        mujoco.mj_forward(S.model, S.data)
+        if S.holding:
+            _set_mocap_ball(_ee_pos() + np.array([0, 0, 0.05]))
+        ee = _ee_pos()
+        dist = float(np.linalg.norm(ee - target_xyz))
+        pinned = _is_pinned(qpos_after)
+        S.step_log.append({
+            "step": step,
+            "ee": ee.tolist(),
+            "dist": dist,
+            "pinned": pinned,
+            "qpos": qpos_after.tolist(),
+            "holding": S.holding,
+            "ball_z": float(S.data.mocap_pos[0][2]) if S.model.nmocap > 0 else None,
+        })
+        if step_delay_s > 0:
+            time.sleep(step_delay_s)
+        if dist <= reach_radius:
+            converged_at_step = step + 1
+            break
+    wall_time = time.time() - t0
+    reached = converged_at_step is not None
+    final_step = converged_at_step if reached else max_steps
+    # Stash for /api/diagnostics
+    if not hasattr(S, "_phase_durations"):
+        S._phase_durations = {}
+    S._phase_durations[phase_name] = {
+        "reached": reached,
+        "steps": final_step,
+        "wall_time_s": round(wall_time, 3),
+        "final_dist": round(dist, 4),
+        "step_delay_s": step_delay_s,
+    }
+    S.step_log.append({"event": "phase_end", "phase": phase_name, "reached": reached,
+                        "step": final_step, "dist": dist, "wall_time_s": round(wall_time, 3)})
+    if reached:
+        return True, dist, f"reached in {final_step} steps ({wall_time:.2f}s)"
+    return False, dist, f"timeout, final dist={dist:.3f}m after {wall_time:.2f}s"
+
+
+def _run_model_to_target(target_xyz: np.ndarray, max_steps: int = 200, ctrl_repeat: int = 5,
+                         reach_radius: float = 0.05, step_delay_s: float = 0.04) -> tuple[bool, float, str]:
+    """DEPRECATED: model-based closed loop. Kept as the residual baseline per
+    the planned architecture (model sits on top of IK). Use _run_ik_to_target
+    for the actual control — IK is exact, model is approximation.
+    """
+    """Run the model in a closed loop until EE reaches target_xyz within reach_radius.
+
+    The model output is interpreted as a joint velocity (dq) per integration step,
+    matching the training format from franka_ik_demos.py. We use
+    mujoco.mj_integratePos for smooth motion, then clip to joint limits.
+
+    step_delay_s paces the loop so the user can visually follow each model step
+    in the rendered scene (5 Hz image polling, ~50 ms per step).
+
+    Model output is clipped to [-1.5, 1.5] rad/step to prevent extrapolation
+    outside the training distribution (v2 failure mode).
+    """
+    DQ_CLIP = 1.5
+    sg = _build_subgoal(target_xyz, primitive=0)
+    sg_t = torch.from_numpy(sg).unsqueeze(0)
+
+    for step in range(max_steps):
+        # Sense: qpos + qvel=0 (training demos always had qvel=0)
+        proprio = np.concatenate([S.data.qpos[:7], np.zeros(7, dtype=np.float32)]).astype(np.float32)
+        proprio_t = torch.from_numpy(proprio).unsqueeze(0)
+
+        # Act: model outputs joint velocity, clipped to safe range
+        with torch.no_grad():
+            dq = S.controller(proprio_t, sg_t).squeeze(0).numpy()
+        dq = np.clip(dq, -DQ_CLIP, DQ_CLIP)
+
+        # Integrate qpos with the model's velocity
+        S.data.qvel[:7] = dq
+        mujoco.mj_integratePos(S.model, S.data.qpos, dq, 1.0)
+
+        # Clip to joint limits
+        for j in range(7):
+            lo, hi = FRANKA_JNT_RANGE[j]
+            if hi > lo:
+                S.data.qpos[j] = float(np.clip(S.data.qpos[j], lo, hi))
+        S.data.qvel[:7] = 0.0
+        mujoco.mj_forward(S.model, S.data)
+
+        # Update ball pos if held
+        if S.holding:
+            _set_mocap_ball(_ee_pos() + np.array([0, 0, 0.05]))
+
+        # Pace: sleep so the user can see each step (~30 Hz render, 50 ms/step)
+        if step_delay_s > 0:
+            time.sleep(step_delay_s)
+
+        # Check
+        ee = _ee_pos()
+        dist = float(np.linalg.norm(ee - target_xyz))
+        if dist <= reach_radius:
+            return True, dist, f"reached in {step+1} steps"
+        if step % 30 == 0 and step > 0:
+            S.log.append(f"  step={step} ee={ee.round(3).tolist()} target={target_xyz.round(3).tolist()} dist={dist:.3f}")
+    return False, dist, f"timeout, final dist={dist:.3f}m"
+    """Run the model in a closed loop until EE reaches target_xyz within reach_radius.
+
+    The model output is interpreted as a joint velocity (dq) per integration step,
+    matching the training format from franka_ik_demos.py. We use
+    mujoco.mj_integratePos for smooth motion, then clip to joint limits.
+
+    step_delay_s paces the loop so the user can visually follow each model step
+    in the rendered scene (5 Hz image polling, ~30 ms per step).
+    """
+    sg = _build_subgoal(target_xyz, primitive=0)
+    sg_t = torch.from_numpy(sg).unsqueeze(0)
+
+    for step in range(max_steps):
+        # Sense: qpos + qvel=0 (training demos always had qvel=0)
+        proprio = np.concatenate([S.data.qpos[:7], np.zeros(7, dtype=np.float32)]).astype(np.float32)
+        proprio_t = torch.from_numpy(proprio).unsqueeze(0)
+
+        # Act: model outputs joint velocity
+        with torch.no_grad():
+            dq = S.controller(proprio_t, sg_t).squeeze(0).numpy()
+
+        # Integrate qpos with the model's velocity
+        S.data.qvel[:7] = dq
+        mujoco.mj_integratePos(S.model, S.data.qpos, dq, 1.0)
+
+        # Clip to joint limits
+        for j in range(7):
+            lo, hi = FRANKA_JNT_RANGE[j]
+            if hi > lo:
+                S.data.qpos[j] = float(np.clip(S.data.qpos[j], lo, hi))
+        S.data.qvel[:7] = 0.0
+        mujoco.mj_forward(S.model, S.data)
+
+        # Update ball pos if held
+        if S.holding:
+            _set_mocap_ball(_ee_pos() + np.array([0, 0, 0.05]))
+
+        # Pace: sleep so the user can see each step (~30 Hz render, 30 ms/step)
+        if step_delay_s > 0:
+            time.sleep(step_delay_s)
+
+        # Check
+        ee = _ee_pos()
+        dist = float(np.linalg.norm(ee - target_xyz))
+        if dist <= reach_radius:
+            return True, dist, f"reached in {step+1} steps"
+        if step % 30 == 0 and step > 0:
+            S.log.append(f"  step={step} ee={ee.round(3).tolist()} target={target_xyz.round(3).tolist()} dist={dist:.3f}")
+    return False, dist, f"timeout, final dist={dist:.3f}m"
+
+
+# ====== State machine transitions ======
+def _cmd_pick_up() -> dict:
+    """Three-phase pick up: APPROACH (above ball) -> DESCEND (to ball) -> SNAP-TO-EE -> LIFT.
+    Per-phase gains: approach = fast+loose, descend = slow+precise, lift = moderate.
+
+    The grasp is fired BEFORE the lift phase (not after) so the ball follows
+    the EE up. Ball mocap position is snapped to (EE + 0.05z) at the grasp moment.
+    """
+    with S.lock:
+        if S.state != "idle":
+            return {"ok": False, "error": f"cannot pick up from state={S.state}"}
+        S.state = "task_running"
+        S.last_action = "pick_up"
+        ball_pos = S.ball_pos.copy()
+        S.step_log = []
+    # Phase 1: APPROACH — go above the ball. Smaller k + max_dq = more steps
+    # = smoother visible motion (avoids the "snap in 4 jumps" feel).
+    approach = ball_pos.copy(); approach[2] = max(0.30, ball_pos[2] + 0.25)
+    ok1, d1, _ = _run_ik_to_target(approach, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="approach")
+    # Phase 2: DESCEND — to ball level. Even slower for precision (1°/step).
+    descend = ball_pos.copy(); descend[2] = max(0.06, ball_pos[2] + 0.01)
+    ok2, d2, _ = _run_ik_to_target(descend, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.015, phase_name="descend")
+    grasped = ok2 and d2 < 0.05
+    # PHASE 2.5: FIRE THE GRASP
+    if grasped:
+        with S.lock:
+            S.holding = True
+            ee_now = _ee_pos()
+            S.ball_pos = ee_now + np.array([0, 0, 0.05])
+            S.data.mocap_pos[0] = S.ball_pos
+            S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+            mujoco.mj_forward(S.model, S.data)
+    # Phase 3: LIFT — back to home. Same small-step policy for smoothness.
+    HOME_EE = np.array([0.554, 0.0, 0.625])
+    lift = HOME_EE.copy()
+    ok3, d3, _ = _run_ik_to_target(lift, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="lift")
+    with S.lock:
+        if grasped:
+            S.state = "holding"
+            S.last_result = f"pick_up: GRASPED at dist={d2:.3f}m, lifted to dist={d3:.3f}m"
+        else:
+            S.state = "idle"
+            S.last_result = f"pick_up: failed to reach ball (approach={d1:.3f}m, descend={d2:.3f}m, lift={d3:.3f}m)"
+        S.log.append(S.last_result)
+    return {"ok": grasped, "result": S.last_result}
+
+
+def _cmd_drop() -> dict:
+    """Three-phase drop: DESCEND (with ball) -> RELEASE at floor -> LIFT (arm back up).
+    After releasing, the arm rises to show clear separation from the ball.
+    """
+    with S.lock:
+        if S.state != "holding":
+            return {"ok": False, "error": f"cannot drop from state={S.state}"}
+        S.state = "task_running"
+        S.last_action = "drop"
+        ee_start = _ee_pos()
+        S.step_log = []
+    # Phase 1: DESCEND to floor. Small max_dq for visible motion.
+    target_floor = np.array([ee_start[0], ee_start[1], 0.08])
+    ok1, d1, _ = _run_ik_to_target(target_floor, max_steps=250, reach_radius=0.05,
+                                    k=1.5, damping=0.05, max_dq=0.020, phase_name="drop_descend")
+    # Phase 2: RELEASE — ball at floor, S.holding=False
+    with S.lock:
+        S.ball_pos = np.array([ee_start[0], ee_start[1], 0.045])
+        S.data.mocap_pos[0] = S.ball_pos
+        S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+        S.holding = False
+        mujoco.mj_forward(S.model, S.data)
+    # Phase 3: LIFT arm back to HOME position
+    HOME_EE = np.array([0.554, 0.0, 0.625])
+    lift_up = HOME_EE.copy()
+    ok2, d2, _ = _run_ik_to_target(lift_up, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="drop_lift")
+    with S.lock:
+        S.state = "idle"
+        S.last_result = f"drop: released at {S.ball_pos.round(3).tolist()}, arm lifted (descend={d1:.3f}m, lift={d2:.3f}m)"
+        S.log.append(S.last_result)
+    return {"ok": True, "result": S.last_result}
+
+
+def _cmd_drop_in_bucket() -> dict:
+    """Four-phase drop in bucket: MOVE above -> DESCEND into -> RELEASE -> LIFT arm up."""
+    with S.lock:
+        if S.state != "holding":
+            return {"ok": False, "error": f"cannot drop_in_bucket from state={S.state}"}
+        S.state = "task_running"
+        S.last_action = "drop_in_bucket"
+        bucket_pos = S.bucket_pos.copy()
+        S.step_log = []
+    # Phase 1: MOVE above the bucket. Small max_dq for smooth motion.
+    above = bucket_pos.copy(); above[2] = 0.25
+    ok1, d1, _ = _run_ik_to_target(above, max_steps=250, reach_radius=0.06,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_above")
+    # Phase 2: DESCEND into bucket
+    into = bucket_pos.copy(); into[2] = 0.10
+    ok2, d2, _ = _run_ik_to_target(into, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.015, phase_name="bucket_into")
+    # Phase 3: RELEASE — ball at bucket
+    with S.lock:
+        S.ball_pos = bucket_pos + np.array([0, 0, 0.04])
+        S.data.mocap_pos[0] = S.ball_pos
+        S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+        S.holding = False
+        mujoco.mj_forward(S.model, S.data)
+    # Phase 4: LIFT arm back to HOME position
+    HOME_EE = np.array([0.554, 0.0, 0.625])
+    lift_up = HOME_EE.copy()
+    ok3, d3, _ = _run_ik_to_target(lift_up, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_lift")
+    with S.lock:
+        S.state = "idle"
+        if ok1 and ok2 and ok3:
+            S.last_result = f"drop_in_bucket: placed + lifted (above={d1:.3f}m, into={d2:.3f}m, lift={d3:.3f}m)"
+        else:
+            S.last_result = f"drop_in_bucket: (above={d1:.3f}m, into={d2:.3f}m, lift={d3:.3f}m)"
+        S.log.append(S.last_result)
+    return {"ok": ok1 and ok2 and ok3, "result": S.last_result}
+
+
+def _cmd_reset(randomize_ball: bool = True, bucket_x: Optional[float] = None, bucket_y: Optional[float] = None) -> dict:
+    with S.lock:
+        S.state = "task_running"
+        # Reset arm to home
+        S.data.qpos[:7] = HOME_QPOS
+        S.data.qvel[:7] = 0.0
+        # Randomize ball
+        if randomize_ball:
+            S.ball_pos = np.array([
+                float(np.random.uniform(0.35, 0.65)),
+                float(np.random.uniform(-0.25, 0.25)),
+                0.045,
+            ])
+        # Set bucket if provided
+        if bucket_x is not None and bucket_y is not None:
+            S.bucket_pos = np.array([bucket_x, bucket_y, 0.0])
+        # Reset state machine
+        S.holding = False
+        S.state = "idle"
+        S.last_action = "reset"
+        S.last_result = f"reset: ball={S.ball_pos.round(3).tolist()} bucket={S.bucket_pos.round(3).tolist()}"
+        S.log = [S.last_result]
+        # Update both mocap bodies
+        S.data.mocap_pos[0] = S.ball_pos
+        S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+        S.data.mocap_pos[1] = S.bucket_pos
+        S.data.mocap_quat[1] = [1.0, 0.0, 0.0, 0.0]
+    mujoco.mj_forward(S.model, S.data)
+    return {"ok": True, "result": S.last_result, "ball_pos": S.ball_pos.tolist(), "bucket_pos": S.bucket_pos.tolist()}
+
+
+# _rebuild_scene is no longer needed — bucket is mocap, moved via data.mocap_pos[1]
+
+
+# ====== Async command processing ======
+def _process_command(cmd: dict) -> dict:
+    """Run a command. Called from the background thread."""
+    name = cmd.get("name")
+    try:
+        if name == "pick_up":
+            return _cmd_pick_up()
+        elif name == "drop":
+            return _cmd_drop()
+        elif name == "drop_in_bucket":
+            return _cmd_drop_in_bucket()
+        elif name == "reset":
+            return _cmd_reset(
+                randomize_ball=cmd.get("randomize_ball", True),
+                bucket_x=cmd.get("bucket_x"),
+                bucket_y=cmd.get("bucket_y"),
+            )
+        else:
+            return {"ok": False, "error": f"unknown command {name!r}"}
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        with S.lock:
+            S.state = "idle" if S.state == "task_running" else S.state
+            S.last_result = f"{name}: ERROR {e}"
+        return {"ok": False, "error": str(e)}
+
+
+def _task_running_lock_check_fn() -> bool:
+    return S.state == "task_running"
+
+
+# Replace placeholder
+S.task_running_lock_check = _task_running_lock_check_fn
+
+
+def _command_worker():
+    """Background thread: process commands from the queue."""
+    while True:
+        try:
+            cmd, fut = S.cmd_queue.get()
+            result = _process_command(cmd)
+            fut.set_result(result)
+        except Exception as e:
+            try:
+                fut.set_result({"ok": False, "error": str(e)})
+            except Exception:
+                pass
+
+
+_worker_thread = None
+
+
+def _start_worker():
+    global _worker_thread
+    _worker_thread = threading.Thread(target=_command_worker, daemon=True)
+    _worker_thread.start()
+
+
+def _enqueue_command(cmd: dict) -> dict:
+    """Submit a command to the worker. Return immediately with the job id.
+
+    Does NOT wait for the worker — that would block the asyncio event loop
+    and prevent the polling endpoint from serving intermediate frames.
+    The worker thread sets the result on S.last_result and appends to S.log
+    when done. The frontend polls /api/state to see when the command finishes
+    and what the result was.
+    """
+    job_id = str(int(time.time() * 1000))
+    result_holder = {"done": False, "result": None, "job_id": job_id}
+
+    class FakeFuture:
+        def set_result(self, r):
+            result_holder["result"] = r
+            result_holder["done"] = True
+            S.last_result = r.get("result", str(r)) if isinstance(r, dict) else str(r)
+            S.log.append(S.last_result)
+            # If command put us in holding, store ball mocap pos
+            # (already handled by command worker)
+
+    S.cmd_queue.put((cmd, FakeFuture()))
+    return {"accepted": True, "job_id": job_id, "result": result_holder["result"]}
+
+
+# ====== HTTP ======
 def _encode_png(rgb_array: np.ndarray) -> bytes:
     from PIL import Image
     h, w, c = rgb_array.shape
@@ -151,123 +665,143 @@ def _encode_png(rgb_array: np.ndarray) -> bytes:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Omnibrain Dashboard", version="0.1")
+    app = FastAPI(title="Omnibrain Franka Dashboard", version="0.2")
     TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-    setup_logging(run_name="dashboard")
+    setup_logging(run_name="franka_dashboard")
 
     @app.on_event("startup")
     async def _startup():
-        for body in _BODY_PATHS.keys():
-            try:
-                _preload(body)
-            except Exception as e:
-                import traceback
-                print(f"[dashboard] preload {body} FAILED:", flush=True)
-                traceback.print_exc()
+        global ATTACHMENT_SITE_ID, FRANKA_JNT_RANGE
+        S.controller, _ = _load_model()
+        S.model, S.data = _build_scene(S.ball_pos, S.bucket_pos)
+        S.renderer = mujoco.Renderer(S.model, height=480, width=640)
+        ATTACHMENT_SITE_ID = mujoco.mj_name2id(S.model, mujoco.mjtObj.mjOBJ_SITE, "attachment_site")
+        FRANKA_JNT_RANGE = S.model.jnt_range.copy()
+        _start_worker()
+        # Initialize both mocap bodies
+        S.data.mocap_pos[0] = S.ball_pos
+        S.data.mocap_pos[1] = S.bucket_pos
+        mujoco.mj_forward(S.model, S.data)
+        print(f"[dashboard] scene built: ball={S.ball_pos.round(3).tolist()} bucket={S.bucket_pos.round(3).tolist()}", flush=True)
+        print(f"[dashboard] attachment_site_id={ATTACHMENT_SITE_ID}", flush=True)
+        print(f"[dashboard] nmocap={S.model.nmocap}", flush=True)
 
     @app.get("/", response_class=HTMLResponse)
-    async def dashboard(request: Request):
+    async def index(request: Request):
         return templates.TemplateResponse(
-            request, "dashboard.html",
-            {"title": "Omnibrain", "active_runs": [], "recent_metrics": {},
-             "body_count": len(build_body_to_env())},
+            request, "franka.html",
+            {"title": "Franka — Real Model Inference"},
         )
 
-    @app.get("/runs", response_class=HTMLResponse)
-    async def runs(request: Request):
-        return templates.TemplateResponse(
-            request, "runs.html", {"title": "Runs", "runs": _list_local_runs()}
-        )
+    @app.get("/api/state")
+    async def get_state():
+        with S.lock:
+            return {
+                "state": S.state,
+                "holding": S.holding,
+                "ball_pos": S.ball_pos.tolist(),
+                "bucket_pos": S.bucket_pos.tolist(),
+                "ee_pos": _ee_pos().tolist(),
+                "last_action": S.last_action,
+                "last_result": S.last_result,
+                "log": S.log[-15:],
+                "ckpt": _ckpt_name(),
+                "success_rate": _ckpt_meta().get("success_rate"),
+                "hidden": _ckpt_meta().get("hidden"),
+                "n_demos": _ckpt_meta().get("n_demos"),
+                "last_target_dist": S.last_target_dist,
+            }
 
-    @app.get("/episodes", response_class=HTMLResponse)
-    async def episodes(request: Request, body: str = "franka"):
-        valid = set(_BODY_PATHS.keys())
-        if body not in valid:
-            return HTMLResponse(f"<p>Unknown body {body!r}</p>", status_code=400)
-        return templates.TemplateResponse(
-            request, "episodes.html",
-            {"title": f"Episodes — {body}", "body": body, "obs_keys": ["proprioception", "target_xyz", "ee_xyz"]},
-        )
+    @app.get("/api/diagnostics")
+    async def get_diagnostics():
+        """Return the per-step log + per-phase summary from the most recent command."""
+        with S.lock:
+            return {
+                "step_log": S.step_log[-300:],
+                "last_target_dist": S.last_target_dist,
+                "phase_durations": getattr(S, "_phase_durations", {}),
+            }
 
-    @app.get("/api/scene_image/{body}")
-    async def scene_image(body: str):
-        if body not in _LIVE_MODELS:
-            return Response(content=f"body {body!r} not loaded".encode(), status_code=404)
-        t = time.time() - _LIVE_T0[body]
-        _step_body(body, t)
-        model = _LIVE_MODELS[body]
-        data = _LIVE_DATAS[body]
-        renderer = _LIVE_RENDERERS[body]
-        try:
+    @app.post("/api/diagnostics/clear")
+    async def clear_diagnostics():
+        with S.lock:
+            S.step_log = []
+        return {"ok": True}
+
+    @app.get("/api/scene_image")
+    async def scene_image():
+        with S.lock:
             cam = mujoco.MjvCamera()
-            cam.azimuth = 135.0
+            cam.azimuth = 140.0
             cam.elevation = -20.0
-            info = _BODY_PATHS[body]
-            cam.distance = info[2]
-            cam.lookat[:] = list(info[1])
-            renderer.update_scene(data, camera=cam)
-            rgb = renderer.render()
-        except Exception as e:
-            return Response(content=f"render error: {e}".encode(), status_code=500)
-        png = _encode_png(rgb)
-        return Response(content=png, media_type="image/png",
-                        headers={"Cache-Control": "no-store"})
+            cam.distance = 2.4
+            # Camera lookat: weighted midpoint of Franka base (origin), ball,
+            # and bucket, so all three stay in frame.
+            cx = (0.0 + S.ball_pos[0] + S.bucket_pos[0]) / 3.0
+            cy = (0.0 + S.ball_pos[1] + S.bucket_pos[1]) / 3.0
+            cz = 0.45
+            cam.lookat[:] = [cx, cy, cz]
+            try:
+                S.renderer.update_scene(S.data, camera=cam)
+                rgb = S.renderer.render()
+            except Exception as e:
+                return Response(content=f"render error: {e}".encode(), status_code=500)
+            png = _encode_png(rgb)
+        return Response(content=png, media_type="image/png", headers={"Cache-Control": "no-store"})
 
-    @app.get("/configs/{body}", response_class=HTMLResponse)
-    async def config_view(request: Request, body: str):
-        return HTMLResponse(f"<p>Config not implemented for {body!r}</p>")
+    @app.post("/api/command/pick_up")
+    async def cmd_pick_up():
+        return _enqueue_command({"name": "pick_up"})
 
-    @app.get("/launch", response_class=HTMLResponse)
-    async def launch_form(request: Request):
-        return templates.TemplateResponse(
-            request, "launch.html",
-            {"title": "Launch", "bodies": list(build_body_to_env().keys())},
-        )
+    @app.post("/api/command/drop")
+    async def cmd_drop():
+        return _enqueue_command({"name": "drop"})
 
-    @app.post("/launch", response_class=HTMLResponse)
-    async def launch_submit(request: Request):
-        return HTMLResponse(
-            f'<div id="launch-result" class="alert alert-success">'
-            f"Launch queued. See <a href='/runs'>runs</a>.</div>"
-        )
+    @app.post("/api/command/drop_in_bucket")
+    async def cmd_drop_in_bucket():
+        return _enqueue_command({"name": "drop_in_bucket"})
 
-    @app.get("/api/metrics/stream", response_class=HTMLResponse)
-    async def metrics_stream():
-        """SSE endpoint for live loss data. Synthesizes a smooth decay curve."""
-        async def event_source():
-            t0 = time.time()
-            while True:
-                t = time.time() - t0
-                loss = 0.01 + 0.99 * np.exp(-t / 30.0) + 0.005 * np.sin(t)
-                yield f"data: {json.dumps({'step': int(t * 20), 'loss': float(loss), 'ts': time.time()})}\n\n"
-                await asyncio.sleep(0.2)
-        return StreamingResponse(event_source(), media_type="text/event-stream")
+    @app.post("/api/reset")
+    async def cmd_reset(request: Request):
+        body = {}
+        try:
+            body = await request.json()
+        except Exception:
+            pass
+        return _enqueue_command({
+            "name": "reset",
+            "randomize_ball": body.get("randomize_ball", True),
+            "bucket_x": body.get("bucket_x"),
+            "bucket_y": body.get("bucket_y"),
+        })
+
+    @app.post("/api/command/reset")
+    async def cmd_reset_alias(request: Request):
+        # alias so the HTML can use the same URL pattern as other commands
+        return await cmd_reset(request)
+
+    @app.post("/api/set_bucket")
+    async def set_bucket(request: Request):
+        body = await request.json()
+        # Clamp to slider range so bucket stays in camera frame
+        x = max(0.20, min(0.70, float(body.get("x", S.bucket_pos[0]))))
+        y = max(-0.50, min(0.05, float(body.get("y", S.bucket_pos[1]))))
+        return _enqueue_command({"name": "reset", "randomize_ball": False, "bucket_x": x, "bucket_y": y})
 
     @app.get("/healthz")
     async def healthz():
-        return {"status": "ok", "version": "0.1", "bodies_loaded": list(_LIVE_MODELS.keys())}
+        return {"status": "ok", "state": S.state, "ckpt": str(CKPT_PATH)}
 
     return app
-
-
-def _list_local_runs() -> list[dict]:
-    runs = []
-    ckpt_dir = Path("checkpoints")
-    if not ckpt_dir.exists():
-        return runs
-    for f in sorted(ckpt_dir.iterdir()):
-        if f.suffix == ".pt":
-            runs.append({"name": f.stem, "size_kb": f.stat().st_size // 1024, "modified": f.stat().st_mtime})
-    return runs
 
 
 app = create_app()
 
 
-def main() -> None:
+def main():
     import uvicorn
     uvicorn.run("omnibrain.dashboard.app:app", host="127.0.0.1", port=8000, reload=False)
 

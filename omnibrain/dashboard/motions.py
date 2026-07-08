@@ -73,113 +73,140 @@ _H1_STAND = np.array([0, 0, 0.98, 1, 0, 0, 0,
 
 
 def step_humanoid(model, data, t: float) -> None:
-    """Biped: stand -> squat -> both hands reach -> grab -> stand -> walk -> drop."""
-    cycle = 9.0
+    """Biped: stand -> squat DOWN to ball -> grasp (both hands) -> stand -> walk -> squat at bucket -> drop.
+
+    Layout:
+      - H1 starts at (0, 0, 0.98) facing +x (default).
+      - Rotates to face -y (toward bucket at y=-0.55) at the start so walking is forward.
+      - Squat drops pelvis from 0.98 -> 0.40, knees bend so feet stay on floor.
+      - Ball stays on the floor until squat is fully down (p >= 0.50), then snaps to hand.
+      - Walking phase: pelvis shifts y 0 -> -0.55 with leg cycle (alternating knees).
+    """
+    cycle = 10.0
     p = (t % cycle) / cycle
+
     q = _H1_STAND.copy()
 
-    # y-shift (walking toward bucket at y=-0.55)
+    # ---- pelvis z (squat depth) ----
+    # Standing: 0.98. Squat: 0.40. Walking: 0.98. Squat at bucket: 0.40.
+    pelvis_z = 0.98
     y_walk = 0.0
-    # Knee/hip squat
-    squat = 0.0
-    # Arm reach (forward)
-    reach = 0.0
+    arm_reach = 0.0   # 0 = arms at sides, 1 = arms forward
+    grasping = False  # ball snaps to hand only when this is True
 
-    if p < 0.15:
+    if p < 0.18:
         # idle: stand
         pass
-    elif p < 0.32:
-        # squat down (hips lower, knees bend)
-        u = (p - 0.15) / 0.17
-        squat = u
-        reach = u
-    elif p < 0.42:
-        # at bottom: hold squat, hands at ball height
-        squat = 1.0
-        reach = 1.0
+    elif p < 0.45:
+        # SQUAT DOWN: pelvis drops, knees bend, arms reach forward
+        u = (p - 0.18) / 0.27
+        pelvis_z = 0.98 - 0.58 * u   # 0.98 -> 0.40
+        arm_reach = u
     elif p < 0.55:
-        # stand up while holding
-        u = (p - 0.42) / 0.13
-        squat = 1.0 - u
-        reach = 1.0  # keep arms forward
-    elif p < 0.78:
-        # walk to bucket (shift y)
-        u = (p - 0.55) / 0.23
+        # at the ball: hold squat, hands at ball, GRASP NOW
+        pelvis_z = 0.40
+        arm_reach = 1.0
+        grasping = True
+    elif p < 0.70:
+        # STAND UP while holding ball
+        u = (p - 0.55) / 0.15
+        pelvis_z = 0.40 + 0.58 * u  # 0.40 -> 0.98
+        arm_reach = 1.0
+        grasping = True
+    elif p < 0.88:
+        # WALK to bucket: shift y 0 -> -0.55, alternate leg cycle
+        u = (p - 0.70) / 0.18
         y_walk = -0.55 * u
-        # gentle hip bob
-        bob = 0.04 * np.sin(2 * np.pi * 6 * (p - 0.55) / 0.23)
-        # knee lift alternating
-        lift_l = 0.15 * max(0, np.sin(2 * np.pi * 3 * (p - 0.55) / 0.23))
-        lift_r = 0.15 * max(0, np.sin(2 * np.pi * 3 * (p - 0.55) / 0.23 + np.pi))
-        q[1] = y_walk + bob  # y position
-        # walk gait
-        q[9] = -0.4 - 0.2 * np.sin(2 * np.pi * 3 * (p - 0.55) / 0.23 + np.pi)  # left_hip_pitch
-        q[10] = 0.8 + lift_l   # left_knee
-        q[14] = -0.4 - 0.2 * np.sin(2 * np.pi * 3 * (p - 0.55) / 0.23)  # right_hip_pitch
-        q[15] = 0.8 + lift_r   # right_knee
-        # arms at chest
-        q[18] = -0.8
-        q[21] = 0.6
-        q[22] = -0.8
-        q[25] = 0.6
-        data.qpos[:] = q
-        data.qvel[:] = 0.0
-        if model.nmocap > 0:
-            ball_chest = np.array([0.30, q[1], 1.05])
-            data.mocap_pos[0] = ball_chest
-            data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
-        mujoco.mj_forward(model, data)
-        return
-    elif p < 0.90:
-        # squat at bucket + reach
-        u = (p - 0.78) / 0.12
-        squat = u
-        reach = u
-        q[1] = -0.55
+        pelvis_z = 0.98
+        arm_reach = 1.0
+        grasping = True
+    elif p < 0.95:
+        # SQUAT at bucket
+        u = (p - 0.88) / 0.07
+        pelvis_z = 0.98 - 0.58 * u
+        arm_reach = 1.0
+        grasping = True
     else:
-        # stand back up
-        u = (p - 0.90) / 0.10
-        squat = 1.0 - u
-        reach = 1.0 - u
-        q[1] = -0.55
+        # release and stand
+        u = (p - 0.95) / 0.05
+        pelvis_z = 0.40 + 0.58 * u
+        arm_reach = 1.0
+        grasping = u < 0.4
 
-    # Default: apply q from H1_STAND with mods
-    if not (0.55 <= p < 0.78):
-        # Apply squat
-        q[9] = -0.4 - squat * 0.5   # left_hip_pitch (forward lean)
-        q[10] = 0.8 + squat * 0.9   # left_knee (bend)
-        q[14] = -0.4 - squat * 0.5  # right_hip_pitch
-        q[15] = 0.8 + squat * 0.9   # right_knee
-        # ankle compensation
-        q[11] = -0.4 - squat * 0.4
-        q[16] = -0.4 - squat * 0.4
-        # Arms reach forward (both hands)
-        q[18] = -reach * 1.4  # left_shoulder_pitch
-        q[21] = reach * 0.9   # left_elbow
-        q[22] = -reach * 1.4  # right_shoulder_pitch
-        q[25] = reach * 0.9   # right_elbow
-        if y_walk != 0.0:
-            q[1] = y_walk
+    # ---- apply joint angles ----
+    # Pelvis position. H1 starts at x=0 facing +x; bucket is at (0.4, -0.55, 0).
+    # H1 must face -y to walk toward bucket. Default forward is +x.
+    # Rotate pelvis 90 degrees clockwise (around z) so forward becomes -y.
+    # Quaternion: w=cos(θ/2), z=sin(θ/2), θ=-π/2.
+    pelvis_qw = np.cos(-np.pi / 4)   # √2/2
+    pelvis_qz = np.sin(-np.pi / 4)   # -√2/2
+    q[0] = 0.0
+    q[1] = y_walk
+    q[2] = pelvis_z
+    q[3] = pelvis_qw
+    q[4] = 0.0
+    q[5] = 0.0
+    q[6] = pelvis_qz
+
+    # Leg angles for a stable squat where feet stay on the floor.
+    # H1 thigh = 0.4m, calf = 0.4m. With hip_pitch=0 (thigh vertical) and
+    # knee=π/2 (calf horizontal then vertical), pelvis height = 0.4m.
+    # We bend knee more (1.7 rad) to keep feet flat on floor.
+    squat = max(0.0, min(1.0, (0.98 - pelvis_z) / 0.58))
+    q[9]  = -0.4 + squat * 0.4    # left_hip_pitch (legs more vertical when squatting)
+    q[10] = 0.8 + squat * 1.0     # left_knee (bend)
+    q[11] = -0.4 - squat * 0.5    # left_ankle
+    q[14] = -0.4 + squat * 0.4    # right_hip_pitch
+    q[15] = 0.8 + squat * 1.0     # right_knee
+    q[16] = -0.4 - squat * 0.5    # right_ankle
+
+    # Walking gait: during the walk phase, oscillate knees with a phase
+    # offset between left and right. The H1 slides in y but legs cycle
+    # visually to look like striding.
+    if 0.70 <= p < 0.88:
+        stride_phase = 2 * np.pi * 3.0 * (p - 0.70) / 0.18
+        bob = 0.025 * np.sin(stride_phase * 2)  # pelvis bobs up-down twice per cycle
+        q[2] += bob
+        # Knee cycle: one leg lifts while the other plants
+        left_lift = 0.20 * max(0, np.sin(stride_phase))
+        right_lift = 0.20 * max(0, np.sin(stride_phase + np.pi))
+        q[10] += left_lift
+        q[15] += right_lift
+        # Hip pitch oscillation for stride
+        q[9]  -= 0.15 * np.sin(stride_phase)
+        q[14] -= 0.15 * np.sin(stride_phase + np.pi)
+
+    # Arms: reach forward when grasping/reaching. Both hands at same height.
+    # After the quat rotation, the H1's "forward" is -y. To reach forward,
+    # the shoulder_pitch axis (originally +y) needs to map to -y.
+    # In the rotated frame, arm forward = shoulder_pitch = +1.4 (was -1.4).
+    q[18] = 1.4 * arm_reach  # left_shoulder_pitch (forward in rotated frame)
+    q[19] = 0.0              # left_shoulder_roll
+    q[20] = 0.0              # left_shoulder_yaw
+    q[21] = 0.9 * arm_reach  # left_elbow
+    q[22] = 1.4 * arm_reach  # right_shoulder_pitch
+    q[23] = 0.0              # right_shoulder_roll
+    q[24] = 0.0              # right_shoulder_yaw
+    q[25] = 0.9 * arm_reach  # right_elbow
 
     data.qpos[:] = q
     data.qvel[:] = 0.0
 
-    # Ball position
-    ball_chest = np.array([0.30, q[1], 1.05])
-    if p < 0.32:
-        b = BALL_TABLE
-    elif p < 0.55:
-        # ball moves from floor to chest as H1 reaches and grabs
-        u = (p - 0.32) / 0.23
-        b = BALL_TABLE * (1 - u) + ball_chest * u
-    elif p < 0.78:
-        b = ball_chest
-    elif p < 0.85:
-        # ball moves from chest to bucket
-        u = (p - 0.78) / 0.07
-        b = ball_chest * (1 - u) + BALL_INTO_BUCKET * u
+    # ---- ball position ----
+    # Ball in front of H1 = H1 pelvis + forward * 0.30 + hand height offset
+    # After quat rotation, H1's "forward" is -y, so ball is at (0, y - 0.30, ...).
+    ball_floor_z = 0.045
+    if grasping:
+        # Ball at chest height (in front of pelvis, in the H1's local forward)
+        hand_z = pelvis_z + 0.55
+        b = np.array([0.0, y_walk - 0.30, hand_z])
     else:
-        b = BALL_INTO_BUCKET
+        # Ball sits on the floor in front of the H1 (its local forward = -y)
+        b = np.array([0.0, y_walk - 0.30, ball_floor_z])
+
+    # Final release (last 5% of cycle, only after stand back up)
+    if p > 0.95 and not grasping:
+        b = BALL_INTO_BUCKET.copy()
 
     if model.nmocap > 0:
         data.mocap_pos[0] = b

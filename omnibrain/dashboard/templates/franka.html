@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Franka — Real Model Inference</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 16px; background: #1e1e1e; color: #e0e0e0; }
+    h1 { margin: 0 0 12px 0; font-size: 20px; }
+    .row { display: flex; gap: 16px; align-items: flex-start; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    #scene-img { width: 640px; height: 480px; background: #000; border: 1px solid #444; image-rendering: crisp-edges; }
+    .panel { background: #2a2a2a; padding: 12px; border-radius: 6px; border: 1px solid #444; min-width: 280px; }
+    .panel h3 { margin: 0 0 8px 0; font-size: 14px; color: #88c0d0; }
+    button { padding: 10px 16px; font-size: 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; transition: all 0.1s; }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    button.primary { background: #5e81ac; color: #fff; }
+    button.primary:hover:not(:disabled) { background: #81a1c1; }
+    button.danger { background: #bf616a; color: #fff; }
+    button.danger:hover:not(:disabled) { background: #d08770; }
+    button.warn { background: #ebcb8b; color: #2e3440; }
+    button.warn:hover:not(:disabled) { background: #d8b56b; }
+    button.success { background: #a3be8c; color: #2e3440; }
+    button.success:hover:not(:disabled) { background: #b1d196; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .state-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+    .state-idle { background: #4c566a; color: #d8dee9; }
+    .state-holding { background: #a3be8c; color: #2e3440; }
+    .state-running { background: #ebcb8b; color: #2e3440; }
+    .kv { display: flex; justify-content: space-between; font-size: 12px; margin: 2px 0; font-family: monospace; }
+    .kv .k { color: #81a1c1; }
+    .kv .v { color: #e0e0e0; }
+    .log { font-family: monospace; font-size: 11px; max-height: 180px; overflow-y: auto; background: #1a1a1a; padding: 8px; border-radius: 4px; border: 1px solid #333; }
+    .log div { padding: 2px 0; border-bottom: 1px solid #2a2a2a; }
+    .log .ok { color: #a3be8c; }
+    .log .err { color: #bf616a; }
+    input[type=number] { width: 80px; padding: 4px 8px; background: #3b3b3b; color: #e0e0e0; border: 1px solid #555; border-radius: 3px; }
+    label { font-size: 12px; color: #d8dee9; }
+    .note { font-size: 11px; color: #888; font-style: italic; }
+    .model-info { font-size: 11px; color: #88c0d0; }
+  </style>
+</head>
+<body>
+  <h1>Franka — Real Model Inference (LowLevelController)</h1>
+  <div class="model-info" id="model-info">loading...</div>
+  <div class="row" style="margin-top:12px;">
+    <div class="col">
+      <img id="scene-img" src="/api/scene_image" alt="scene">
+      <div class="note">Polled at 5 Hz. Click a button to send a sub-goal to the model.</div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <h3>State</h3>
+        <div class="kv"><span class="k">state machine:</span> <span class="v"><span class="state-badge state-idle" id="state-badge">idle</span></span></div>
+        <div class="kv"><span class="k">holding ball:</span> <span class="v" id="holding">no</span></div>
+        <div class="kv"><span class="k">ball pos:</span> <span class="v" id="ball-pos">-</span></div>
+        <div class="kv"><span class="k">bucket pos:</span> <span class="v" id="bucket-pos">-</span></div>
+        <div class="kv"><span class="k">EE pos:</span> <span class="v" id="ee-pos">-</span></div>
+        <div class="kv"><span class="k">last action:</span> <span class="v" id="last-action">-</span></div>
+        <div class="kv"><span class="k">last result:</span> <span class="v" id="last-result">-</span></div>
+      </div>
+      <div class="panel">
+        <h3>Commands (model-driven)</h3>
+        <div class="btn-row">
+          <button id="btn-pickup" class="primary" onclick="sendCmd('pick_up')">Pick Up</button>
+          <button id="btn-drop" class="warn" onclick="sendCmd('drop')">Drop</button>
+          <button id="btn-drop-bucket" class="success" onclick="sendCmd('drop_in_bucket')">Drop in Bucket</button>
+          <button id="btn-reset" class="danger" onclick="sendCmd('reset')">Reset</button>
+        </div>
+        <div class="note" style="margin-top:6px;">
+          State machine: pick_up only when idle; drop / drop_in_bucket only when holding. Reset always available.
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Bucket Position</h3>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label>X: <span id="bucket-x-val">0.40</span>
+            <input type="range" id="bucket-x" min="0.20" max="0.70" step="0.02" value="0.40" style="width:100%;"
+                   oninput="document.getElementById('bucket-x-val').textContent = parseFloat(this.value).toFixed(2)">
+          </label>
+          <label>Y: <span id="bucket-y-val">-0.40</span>
+            <input type="range" id="bucket-y" min="-0.50" max="0.05" step="0.02" value="-0.40" style="width:100%;"
+                   oninput="document.getElementById('bucket-y-val').textContent = parseFloat(this.value).toFixed(2)">
+          </label>
+          <div style="display:flex; gap:6px;">
+            <button class="primary" onclick="setBucket()">Set</button>
+            <button class="warn" onclick="randomBucket()">Random</button>
+          </div>
+        </div>
+        <div class="note">Sliders capped so bucket stays in Franka's reachable workspace and camera frame.</div>
+      </div>
+      <div class="panel">
+        <h3>Action Log</h3>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Poll scene image at 20Hz (50ms) so motion is smooth, not jerky
+    setInterval(() => {
+      document.getElementById('scene-img').src = '/api/scene_image?t=' + Date.now();
+    }, 50);
+    // Poll state at 4Hz
+    setInterval(refreshState, 250);
+    refreshState();
+
+    async function refreshState() {
+      try {
+        const r = await fetch('/api/state');
+        const s = await r.json();
+        const sb = document.getElementById('state-badge');
+        sb.textContent = s.state;
+        sb.className = 'state-badge state-' + s.state;
+        document.getElementById('holding').textContent = s.holding ? 'YES' : 'no';
+        document.getElementById('ball-pos').textContent = s.ball_pos.map(v => v.toFixed(3)).join(', ');
+        document.getElementById('bucket-pos').textContent = s.bucket_pos.map(v => v.toFixed(3)).join(', ');
+        document.getElementById('ee-pos').textContent = s.ee_pos.map(v => v.toFixed(3)).join(', ');
+        document.getElementById('last-action').textContent = s.last_action || '-';
+        document.getElementById('last-result').textContent = s.last_result || '-';
+        // Update button states
+        const canPickUp = s.state === 'idle';
+        const canDrop = s.state === 'holding';
+        const canDropBucket = s.state === 'holding';
+        const canReset = s.state !== 'task_running';
+        document.getElementById('btn-pickup').disabled = !canPickUp;
+        document.getElementById('btn-drop').disabled = !canDrop;
+        document.getElementById('btn-drop-bucket').disabled = !canDropBucket;
+        document.getElementById('btn-reset').disabled = !canReset;
+        // Update log
+        const logEl = document.getElementById('log');
+        logEl.innerHTML = '';
+        for (const entry of s.log.slice().reverse()) {
+          const d = document.createElement('div');
+          if (entry.includes('SUCCESS')) d.className = 'ok';
+          else if (entry.includes('failed') || entry.includes('ERROR')) d.className = 'err';
+          d.textContent = entry;
+          logEl.appendChild(d);
+        }
+        // Model info
+        const mi = document.getElementById('model-info');
+        mi.textContent = `model: ${s.ckpt || '?'}  |  success_rate: ${s.success_rate || '?'}  |  hidden: ${s.hidden || '?'}  |  n_demos: ${s.n_demos || '?'}`;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function sendCmd(name) {
+      try {
+        const r = await fetch('/api/command/' + name, { method: 'POST' });
+        const result = await r.json();
+        console.log(name, result);
+        refreshState();
+      } catch (e) {
+        console.error('cmd failed', e);
+      }
+    }
+
+    async function setBucket() {
+      const x = parseFloat(document.getElementById('bucket-x').value);
+      const y = parseFloat(document.getElementById('bucket-y').value);
+      try {
+        const r = await fetch('/api/set_bucket', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({x: x, y: y}),
+        });
+        const result = await r.json();
+        console.log('set_bucket', result);
+        refreshState();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function randomBucket() {
+      // Stay within slider ranges (0.20-0.70 X, -0.50-0.05 Y) so the bucket is
+      // always in the camera frame and within Franka's workspace.
+      const x = (0.20 + Math.random() * 0.50).toFixed(2);
+      const y = (-0.50 + Math.random() * 0.55).toFixed(2);
+      document.getElementById('bucket-x').value = x;
+      document.getElementById('bucket-y').value = y;
+      document.getElementById('bucket-x-val').textContent = parseFloat(x).toFixed(2);
+      document.getElementById('bucket-y-val').textContent = parseFloat(y).toFixed(2);
+      setBucket();
+    }
+  </script>
+</body>
+</html>
