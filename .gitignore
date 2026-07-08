@@ -37,12 +37,34 @@ checkpoints/
 *.pt
 *.pth
 *.ckpt
+# Model weight formats (large — see MODELS.md for download links)
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.tflite
+# HuggingFace / transformers caches
+hf_cache/
+huggingface/
+~/.cache/huggingface/
+transformers_cache/
+# WandB
 wandb/
+# Logs + dev scratch
 logs/
 *.log
+# Datasets (large)
 data_cache/
 *.parquet
 *.arrow
+# Playwright browsers (large binaries)
+playwright-browsers/
+ms-playwright/
+# Render / recording scratch (exploratory captures, not source)
+scratch/
+*.tmp
 
 # OS
 .DS_Store
