@@ -36,6 +36,7 @@ from fastapi.templating import Jinja2Templates
 
 from omnibrain.low_level.controller import LowLevelController
 from omnibrain.utils.logging import setup_logging
+from omnibrain.dashboard import quadruped
 
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
@@ -96,6 +97,7 @@ class FrankaState:
 
 
 S = FrankaState()  # global shared state
+Q = quadruped.QState()  # quadruped (Go2) global state — independent from S
 
 
 def _ckpt_name() -> str:
@@ -663,6 +665,58 @@ def _start_worker():
     _worker_thread.start()
 
 
+# ====== Quadruped command worker (independent from Franka) ======
+def _quadruped_command_worker():
+    """Process quadruped commands from Q.cmd_queue. Runs in its own thread."""
+    while True:
+        try:
+            cmd, fut = Q.cmd_queue.get()
+            name = cmd.get("name")
+            try:
+                if name == "start":
+                    res = quadruped.q_action_start(Q)
+                elif name == "turn_around":
+                    res = quadruped.q_action_turn_around(Q)
+                elif name == "reset":
+                    res = quadruped.q_action_reset(Q)
+                else:
+                    res = {"ok": False, "error": f"unknown command {name!r}"}
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                with Q.lock:
+                    Q.state = "idle" if Q.state not in ("idle", "belly_down") else Q.state
+                    Q.last_result = f"{name}: ERROR {e}"
+                    Q.log.append(Q.last_result)
+                res = {"ok": False, "error": str(e)}
+            fut.set_result(res)
+        except Exception:
+            pass
+
+
+_quadruped_worker_thread = None
+
+
+def _start_quadruped_worker():
+    global _quadruped_worker_thread
+    _quadruped_worker_thread = threading.Thread(target=_quadruped_command_worker, daemon=True)
+    _quadruped_worker_thread.start()
+
+
+def _enqueue_quadruped_command(name: str) -> dict:
+    """Submit a quadruped command; return immediately with a job id."""
+    job_id = str(int(time.time() * 1000))
+    result_holder = {"done": False, "result": None, "job_id": job_id}
+
+    class FakeFuture:
+        def set_result(self, r):
+            result_holder["result"] = r
+            result_holder["done"] = True
+
+    Q.cmd_queue.put(({"name": name}, FakeFuture()))
+    return {"accepted": True, "job_id": job_id, "result": result_holder["result"]}
+
+
 def _enqueue_command(cmd: dict) -> dict:
     """Submit a command to the worker. Return immediately with the job id.
 
@@ -708,6 +762,7 @@ def create_app() -> FastAPI:
     # ----- Robot dashboards: namespaced under /<robot_name>/ so future robots
     # ----- can be added at /<their_name>/ without clashing.
     franka_router = APIRouter(prefix="/franka")
+    quadruped_router = APIRouter(prefix="/quadruped")
     app.mount("/franka/static", StaticFiles(directory=str(STATIC_DIR)), name="franka_static")
 
     @app.get("/", response_class=HTMLResponse)
@@ -738,6 +793,13 @@ def create_app() -> FastAPI:
         print(f"[dashboard] scene built: ball={S.ball_pos.round(3).tolist()} bucket={S.bucket_pos.round(3).tolist()}", flush=True)
         print(f"[dashboard] attachment_site_id={ATTACHMENT_SITE_ID}", flush=True)
         print(f"[dashboard] nmocap={S.model.nmocap}", flush=True)
+
+        # ----- Quadruped (Unitree Go2) initialization -----
+        Q.model, Q.data = quadruped.build_scene()
+        # Larger render so the Go2 is clearly visible (no grasshopper effect).
+        Q.renderer = mujoco.Renderer(Q.model, height=720, width=1280)
+        print(f"[quadruped] scene built: start={quadruped.START_XY} finish={quadruped.FINISH_XY}", flush=True)
+        _start_quadruped_worker()
 
     @franka_router.get("/", response_class=HTMLResponse)
     async def franka_index(request: Request):
@@ -847,6 +909,74 @@ def create_app() -> FastAPI:
 
     # Mount the Franka router (all its routes get prefixed with /franka).
     app.include_router(franka_router)
+
+    # ====== Quadruped (Go2) routes ======
+    @quadruped_router.get("/", response_class=HTMLResponse)
+    async def quadruped_index(request: Request):
+        return templates.TemplateResponse(
+            request, "quadruped.html",
+            {"title": "Quadruped (Go2) — Zigzag Line Follower"},
+        )
+
+    @quadruped_router.get("/api/state")
+    async def q_get_state():
+        with Q.lock:
+            return {
+                "robot": "quadruped",
+                "model": "unitree_go2",
+                "state": Q.state,
+                "base_pos": Q.base_pos.tolist(),
+                "base_yaw": Q.base_yaw,
+                "facing_forward": Q.facing_forward,
+                "on_belly": Q.on_belly,
+                "step_count": Q.step_count,
+                "last_action": Q.last_action,
+                "last_result": Q.last_result,
+                "log": Q.log[-15:],
+                "start_xy": list(quadruped.START_XY),
+                "finish_xy": list(quadruped.FINISH_XY),
+                "start_drum": list(quadruped.START_DRUM),
+                "finish_drum": list(quadruped.FINISH_DRUM),
+                "waypoints": [list(w) for w in quadruped.ZIGZAG_WAYPOINTS],
+            }
+
+    @quadruped_router.get("/api/scene_image")
+    async def q_scene_image():
+        with Q.lock:
+            cam = mujoco.MjvCamera()
+            cam.azimuth = 90.0
+            cam.elevation = -20.0
+            cam.distance = 4.5
+            # Lookat the midpoint between the two drums so both frame the scene.
+            cx = (quadruped.START_DRUM[0] + quadruped.FINISH_DRUM[0]) / 2.0
+            cy = (quadruped.START_DRUM[1] + quadruped.FINISH_DRUM[1]) / 2.0
+            cz = 0.4  # lookat low so the camera tilts down at the track
+            cam.lookat[:] = [cx, cy, cz]
+            try:
+                Q.renderer.update_scene(Q.data, camera=cam)
+                rgb = Q.renderer.render()
+            except Exception as e:
+                return Response(content=f"render error: {e}".encode(), status_code=500)
+            png = _encode_png(rgb)
+        return Response(content=png, media_type="image/png", headers={"Cache-Control": "no-store"})
+
+    @quadruped_router.post("/api/command/start")
+    async def q_cmd_start():
+        return _enqueue_quadruped_command("start")
+
+    @quadruped_router.post("/api/command/turn_around")
+    async def q_cmd_turn_around():
+        return _enqueue_quadruped_command("turn_around")
+
+    @quadruped_router.post("/api/command/reset")
+    async def q_cmd_reset():
+        return _enqueue_quadruped_command("reset")
+
+    @quadruped_router.get("/healthz")
+    async def q_healthz():
+        return {"status": "ok", "robot": "quadruped", "model": "unitree_go2", "state": Q.state}
+
+    app.include_router(quadruped_router)
 
     return app
 

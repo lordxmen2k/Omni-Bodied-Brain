@@ -35,6 +35,9 @@ A transplantable robotic brain architecture, trainable in simulation, designed t
 | Envs | Wheeled nav (Bin 3) | ✅ Real (fallback) | 3 |
 | Eval | Cross-embodiment evaluator + binned transfer test | ✅ Real | 5 |
 | Dashboard | FastAPI + HTMX (per ADR-002) | ✅ Real | 9 |
+| Dashboard | **Franka pick-and-place** (`/franka/`) | ✅ Real (closed-loop IK) | 9 |
+| Dashboard | **Quadruped line-follower** (`/quadruped/`) | ✅ Real (kinematic gait) | E2E |
+| Dashboard | Hub landing page (`/`) | ✅ Real | — |
 
 **Total: 89 tests passing.** End-to-end demo: 200-step episode runs through all 4 phases (high-level → low-level → safety → env) with no shutdowns.
 
@@ -63,8 +66,47 @@ python -m omnibrain.low_level.train_sac --steps 200
 
 # Run dashboard (per ADR-002)
 python -m omnibrain.dashboard.app
-# Then visit http://127.0.0.1:8000/
+# Then visit:
+#   http://127.0.0.1:8000/             ← hub (links to each robot dashboard)
+#   http://127.0.0.1:8000/franka/      ← Franka pick-and-place (closed-loop IK + BC residual)
+#   http://127.0.0.1:8000/quadruped/   ← Unitree Go2 zigzag line-follower
 ```
+
+Each robot dashboard is fully isolated — its own state, model, renderer, command
+worker, and HTTP route prefix — so adding a new robot at `/<name>/` doesn't
+clobber any existing one.
+
+### Franka dashboard (`/franka/`)
+
+- **Robot:** Franka Research 3 (7-DOF + 2-finger gripper, MuJoCo Menagerie).
+- **Scene:** Franka + green ball + blue bucket (4cm walls) on a 2-camera-plane.
+- **Controller:** Closed-loop resolved-rate IK (DLS pseudoinverse via
+  `mj_jacSite`), per-phase gains, joint-limit clamping, no dynamics needed.
+- **ML role:** v3 BC checkpoint loaded as a residual baseline — the model sits
+  *alongside* IK, not in front of it. Honest framing: model approximates,
+  IK is exact.
+- **State machine:** `idle → task_running → {holding | idle}`.
+- **Actions:** `pick_up`, `drop`, `drop_in_bucket`, `reset`.
+- **Lift motion:** every lift is a vertical-clear → lateral-home two-phase
+  IK pass, so the gripper never sweeps diagonally through the bucket rim.
+
+### Quadruped dashboard (`/quadruped/`)
+
+- **Robot:** Unitree Go2 (free-joint base + 4 legs × 3 joints, MuJoCo Menagerie).
+- **Scene:** Go2 + green START drum (left) + red FINISH drum (right) + zigzag
+  dotted white line on a 60×60m gray plane.
+- **Controller:** Procedural kinematic — base position set directly via
+  `qpos[0:7]`; leg joints driven via per-step gait `qpos[7:19]`. No dynamics,
+  no sliding; legs visibly cycle through a trot pattern.
+- **State machine:** `idle → walking → belly_down → standing_up → turning →
+  walking_back → idle` (with `resetting` shortcut).
+- **Actions:**
+  - `start` — walk from start position to finish area, then animate down to
+    a belly-down pose at z=0.10.
+  - `turn_around` — stand up from belly, rotate 180° in place (legs cycle
+    via gait during rotation), walk back to start facing direction of motion,
+    then rotate to face finish.
+  - `reset` — snap back to start, standing, facing finish, clear the log.
 
 ---
 

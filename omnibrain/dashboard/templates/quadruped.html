@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1a1a1a; color: #e0e0e0; margin: 0; padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    h1 { margin: 0 0 4px 0; font-size: 22px; }
+    .subtitle { color: #999; font-size: 13px; margin-bottom: 18px; }
+    a.back { color: #4a9eff; text-decoration: none; font-size: 12px; }
+    a.back:hover { text-decoration: underline; }
+    .scene {
+      background: #0a0a0a; border: 1px solid #333; border-radius: 8px;
+      aspect-ratio: 4/3; overflow: hidden; position: relative;
+    }
+    .scene img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .panel { background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 8px; padding: 16px; }
+    .state-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 12px;
+      font-size: 12px; font-weight: 600; background: #555; color: #fff;
+    }
+    .state-idle { background: #4a9eff; }
+    .state-walking, .state-walking_back { background: #d4a017; }
+    .state-belly_down { background: #d4453a; }
+    .state-standing_up, .state-turning { background: #8a6dd4; }
+    .state-resetting { background: #777; }
+    .state-error { background: #d4453a; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      flex: 1; min-width: 90px; padding: 10px 14px;
+      background: #3a3a3a; color: #fff; border: 1px solid #555;
+      border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+    }
+    button.primary { background: #4a9eff; border-color: #4a9eff; }
+    button.danger { background: #d4453a; border-color: #d4453a; }
+    button.success { background: #2ea043; border-color: #2ea043; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; }
+    .row .label { color: #999; }
+    .row .val { font-family: 'Consolas', 'Courier New', monospace; }
+    .log {
+      background: #1a1a1a; border: 1px solid #333; border-radius: 4px;
+      padding: 8px; margin-top: 8px; max-height: 200px; overflow-y: auto;
+      font-family: 'Consolas', 'Courier New', monospace; font-size: 11px;
+    }
+    .log .ok { color: #7dd87d; }
+    .log .err { color: #ff7070; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div>
+      <a class="back" href="/">&larr; back to hub</a>
+      <h1>Quadruped — Unitree Go2</h1>
+      <div class="subtitle">Zigzag dotted-line follower: walk to finish → lie down → stand, turn, walk back to start</div>
+      <div class="scene">
+        <img id="scene-img" src="api/scene_image" alt="quadruped scene">
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <span class="label">state</span>
+        <span class="val"><span id="state-badge" class="state-badge">-</span></span>
+      </div>
+      <div class="row"><span class="label">base x, y, z</span><span class="val" id="base-pos">-</span></div>
+      <div class="row"><span class="label">yaw (deg)</span><span class="val" id="base-yaw">-</span></div>
+      <div class="row"><span class="label">facing</span><span class="val" id="facing">-</span></div>
+      <div class="row"><span class="label">on belly</span><span class="val" id="on-belly">-</span></div>
+      <div class="row"><span class="label">step</span><span class="val" id="step-count">-</span></div>
+      <div class="row"><span class="label">last action</span><span class="val" id="last-action">-</span></div>
+      <div class="row"><span class="label">last result</span><span class="val" id="last-result">-</span></div>
+
+      <div class="btn-row">
+        <button id="btn-start" class="primary" onclick="sendCmd('start')">START</button>
+        <button id="btn-turn" class="success" onclick="sendCmd('turn_around')">TURN AROUND</button>
+        <button id="btn-reset" class="danger" onclick="sendCmd('reset')">RESET</button>
+      </div>
+
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <script>
+    function refreshScene() {
+      document.getElementById('scene-img').src = 'api/scene_image?t=' + Date.now();
+    }
+    setInterval(refreshScene, 100);
+
+    async function refreshState() {
+      try {
+        const r = await fetch('api/state');
+        const s = await r.json();
+        const sb = document.getElementById('state-badge');
+        sb.textContent = s.state;
+        sb.className = 'state-badge state-' + s.state;
+        const bp = s.base_pos.map(v => v.toFixed(2)).join(', ');
+        document.getElementById('base-pos').textContent = bp;
+        document.getElementById('base-yaw').textContent = (s.base_yaw * 180 / Math.PI).toFixed(0);
+        document.getElementById('facing').textContent = s.facing_forward ? 'forward → finish' : 'backward → start';
+        document.getElementById('on-belly').textContent = s.on_belly ? 'YES' : 'no';
+        document.getElementById('step-count').textContent = s.step_count;
+        document.getElementById('last-action').textContent = s.last_action || '-';
+        document.getElementById('last-result').textContent = s.last_result || '-';
+        // Button state machine
+        const canStart = s.state === 'idle';
+        const canTurn = s.state === 'belly_down';
+        const canReset = s.state !== 'resetting' && s.state !== 'standing_up' && s.state !== 'turning';
+        document.getElementById('btn-start').disabled = !canStart;
+        document.getElementById('btn-turn').disabled = !canTurn;
+        document.getElementById('btn-reset').disabled = !canReset;
+        // Log
+        const logEl = document.getElementById('log');
+        logEl.innerHTML = '';
+        for (const entry of s.log.slice().reverse()) {
+          const d = document.createElement('div');
+          if (entry.includes('ERROR') || entry.includes('fail')) d.className = 'err';
+          else if (entry.includes('OK') || entry.includes('at')) d.className = 'ok';
+          d.textContent = entry;
+          logEl.appendChild(d);
+        }
+      } catch (e) { console.error(e); }
+    }
+    setInterval(refreshState, 250);
+    refreshState();
+
+    async function sendCmd(name) {
+      try {
+        const r = await fetch('api/command/' + name, { method: 'POST' });
+        const result = await r.json();
+        console.log(name, result);
+      } catch (e) { console.error(e); }
+    }
+  </script>
+</body>
+</html>
