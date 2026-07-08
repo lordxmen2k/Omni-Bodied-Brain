@@ -29,7 +29,7 @@ from typing import Optional
 import numpy as np
 import mujoco
 import torch
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, APIRouter
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -699,12 +699,28 @@ def _encode_png(rgb_array: np.ndarray) -> bytes:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Omnibrain Franka Dashboard", version="0.2")
+    app = FastAPI(title="Omnibrain Dashboard Hub", version="0.3")
     TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
-    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-    setup_logging(run_name="franka_dashboard")
+    setup_logging(run_name="dashboard_hub")
+
+    # ----- Robot dashboards: namespaced under /<robot_name>/ so future robots
+    # ----- can be added at /<their_name>/ without clashing.
+    franka_router = APIRouter(prefix="/franka")
+    app.mount("/franka/static", StaticFiles(directory=str(STATIC_DIR)), name="franka_static")
+
+    @app.get("/", response_class=HTMLResponse)
+    async def hub_index(request: Request):
+        """Landing page linking to all robot dashboards."""
+        return templates.TemplateResponse(
+            request, "index.html",
+            {"title": "Omnibrain Dashboard Hub"},
+        )
+
+    @app.get("/healthz")
+    async def healthz():
+        return {"status": "ok"}
 
     @app.on_event("startup")
     async def _startup():
@@ -723,14 +739,14 @@ def create_app() -> FastAPI:
         print(f"[dashboard] attachment_site_id={ATTACHMENT_SITE_ID}", flush=True)
         print(f"[dashboard] nmocap={S.model.nmocap}", flush=True)
 
-    @app.get("/", response_class=HTMLResponse)
-    async def index(request: Request):
+    @franka_router.get("/", response_class=HTMLResponse)
+    async def franka_index(request: Request):
         return templates.TemplateResponse(
             request, "franka.html",
             {"title": "Franka — Real Model Inference"},
         )
 
-    @app.get("/api/state")
+    @franka_router.get("/api/state")
     async def get_state():
         with S.lock:
             return {
@@ -749,7 +765,7 @@ def create_app() -> FastAPI:
                 "last_target_dist": S.last_target_dist,
             }
 
-    @app.get("/api/diagnostics")
+    @franka_router.get("/api/diagnostics")
     async def get_diagnostics():
         """Return the per-step log + per-phase summary from the most recent command."""
         with S.lock:
@@ -759,13 +775,13 @@ def create_app() -> FastAPI:
                 "phase_durations": getattr(S, "_phase_durations", {}),
             }
 
-    @app.post("/api/diagnostics/clear")
+    @franka_router.post("/api/diagnostics/clear")
     async def clear_diagnostics():
         with S.lock:
             S.step_log = []
         return {"ok": True}
 
-    @app.get("/api/scene_image")
+    @franka_router.get("/api/scene_image")
     async def scene_image():
         with S.lock:
             cam = mujoco.MjvCamera()
@@ -786,19 +802,19 @@ def create_app() -> FastAPI:
             png = _encode_png(rgb)
         return Response(content=png, media_type="image/png", headers={"Cache-Control": "no-store"})
 
-    @app.post("/api/command/pick_up")
+    @franka_router.post("/api/command/pick_up")
     async def cmd_pick_up():
         return _enqueue_command({"name": "pick_up"})
 
-    @app.post("/api/command/drop")
+    @franka_router.post("/api/command/drop")
     async def cmd_drop():
         return _enqueue_command({"name": "drop"})
 
-    @app.post("/api/command/drop_in_bucket")
+    @franka_router.post("/api/command/drop_in_bucket")
     async def cmd_drop_in_bucket():
         return _enqueue_command({"name": "drop_in_bucket"})
 
-    @app.post("/api/reset")
+    @franka_router.post("/api/reset")
     async def cmd_reset(request: Request):
         body = {}
         try:
@@ -812,12 +828,12 @@ def create_app() -> FastAPI:
             "bucket_y": body.get("bucket_y"),
         })
 
-    @app.post("/api/command/reset")
+    @franka_router.post("/api/command/reset")
     async def cmd_reset_alias(request: Request):
         # alias so the HTML can use the same URL pattern as other commands
         return await cmd_reset(request)
 
-    @app.post("/api/set_bucket")
+    @franka_router.post("/api/set_bucket")
     async def set_bucket(request: Request):
         body = await request.json()
         # Clamp to slider range so bucket stays in camera frame
@@ -825,9 +841,12 @@ def create_app() -> FastAPI:
         y = max(-0.50, min(0.05, float(body.get("y", S.bucket_pos[1]))))
         return _enqueue_command({"name": "reset", "randomize_ball": False, "bucket_x": x, "bucket_y": y})
 
-    @app.get("/healthz")
-    async def healthz():
-        return {"status": "ok", "state": S.state, "ckpt": str(CKPT_PATH)}
+    @franka_router.get("/healthz")
+    async def franka_healthz():
+        return {"status": "ok", "robot": "franka", "state": S.state, "ckpt": str(CKPT_PATH)}
+
+    # Mount the Franka router (all its routes get prefixed with /franka).
+    app.include_router(franka_router)
 
     return app
 

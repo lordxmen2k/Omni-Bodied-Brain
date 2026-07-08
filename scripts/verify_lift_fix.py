@@ -35,7 +35,7 @@ def wait_done(timeout: float = 30.0) -> dict:
     deadline = time.time() + timeout
     last = {}
     while time.time() < deadline:
-        last = get("/api/state")
+        last = get("/franka/api/state")
         if last.get("state") != "task_running":
             return last
         time.sleep(0.25)
@@ -53,26 +53,26 @@ def main() -> int:
 
     # 1. Reset
     print("=== reset ===")
-    post("/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
+    post("/franka/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
     state = wait_done(10)
     print(f"after reset: ball={state['ball_pos']} bucket={state['bucket_pos']}")
 
     # 2. Pick up
     print("=== pick_up ===")
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
     state = wait_done(45)
     print(f"after pick_up: state={state['state']} holding={state['holding']} ball={state['ball_pos']}")
 
     # 3. Drop in bucket
     print("=== drop_in_bucket ===")
-    post("/api/command/drop_in_bucket", {})
+    post("/franka/api/command/drop_in_bucket", {})
     state = wait_done(60)
     print(f"after drop_in_bucket: state={state['state']} holding={state['holding']} ball={state['ball_pos']} ee={state['ee_pos']}")
     print(f"log entries: {state['log']}")
 
     # 4. Capture image and check for red pixels
     print("=== capture ===")
-    img = get_image("/api/scene_image").convert("RGB")
+    img = get_image("/franka/api/scene_image").convert("RGB")
     img.save(out_dir / "after_drop_in_bucket.png")
     print(f"image saved to {out_dir/'after_drop_in_bucket.png'} size={img.size}")
 
@@ -95,7 +95,7 @@ def main() -> int:
         print(f"relaxed-red centroid: x={xs.mean():.1f}, y={ys.mean():.1f}")
 
     # 5. Verify lift motion had the "clear" phase
-    diag = get("/api/diagnostics")
+    diag = get("/franka/api/diagnostics")
     phases = diag.get("phases", [])
     phase_names = [p.get("phase", "?") for p in phases]
     print(f"\nphase sequence: {phase_names}")

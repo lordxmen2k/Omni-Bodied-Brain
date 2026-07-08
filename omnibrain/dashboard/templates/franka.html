@@ -44,7 +44,7 @@
   <div class="model-info" id="model-info">loading...</div>
   <div class="row" style="margin-top:12px;">
     <div class="col">
-      <img id="scene-img" src="/api/scene_image" alt="scene">
+      <img id="scene-img" src="api/scene_image" alt="scene">
       <div class="note">Polled at 5 Hz. Click a button to send a sub-goal to the model.</div>
     </div>
     <div class="col">
@@ -97,7 +97,7 @@
   <script>
     // Poll scene image at 20Hz (50ms) so motion is smooth, not jerky
     setInterval(() => {
-      document.getElementById('scene-img').src = '/api/scene_image?t=' + Date.now();
+      document.getElementById('scene-img').src = 'api/scene_image?t=' + Date.now();
     }, 50);
     // Poll state at 4Hz
     setInterval(refreshState, 250);
@@ -105,7 +105,7 @@
 
     async function refreshState() {
       try {
-        const r = await fetch('/api/state');
+        const r = await fetch('api/state');
         const s = await r.json();
         const sb = document.getElementById('state-badge');
         sb.textContent = s.state;
@@ -145,7 +145,7 @@
 
     async function sendCmd(name) {
       try {
-        const r = await fetch('/api/command/' + name, { method: 'POST' });
+        const r = await fetch('api/command/' + name, { method: 'POST' });
         const result = await r.json();
         console.log(name, result);
         refreshState();
@@ -158,7 +158,7 @@
       const x = parseFloat(document.getElementById('bucket-x').value);
       const y = parseFloat(document.getElementById('bucket-y').value);
       try {
-        const r = await fetch('/api/set_bucket', {
+        const r = await fetch('api/set_bucket', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({x: x, y: y}),

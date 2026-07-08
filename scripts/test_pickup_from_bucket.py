@@ -30,7 +30,7 @@ def wait_done(timeout=60):
     end = time.time() + timeout
     last = {}
     while time.time() < end:
-        last = get("/api/state")
+        last = get("/franka/api/state")
         if last.get("state") != "task_running":
             return last
         time.sleep(0.2)
@@ -38,7 +38,7 @@ def wait_done(timeout=60):
 
 
 def capture(name):
-    with urllib.request.urlopen(f"{BASE}/api/scene_image", timeout=10) as r:
+    with urllib.request.urlopen(f"{BASE}/franka/api/scene_image", timeout=10) as r:
         img = Image.open(BytesIO(r.read())).convert("RGB")
     img.save(OUT / f"{name}.png")
     return img
@@ -57,17 +57,17 @@ def count_red(img):
 
 def main():
     print("=== STEP 1: reset ===")
-    r = post("/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
+    r = post("/franka/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
     s = wait_done(10)
     print(f"  ball={s['ball_pos']} state={s['state']}")
 
     print("=== STEP 2: pick up from random pos ===")
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
     s = wait_done(45)
     print(f"  state={s['state']} holding={s['holding']} ball={s['ball_pos']}")
 
     print("=== STEP 3: drop in bucket (places ball at bucket) ===")
-    post("/api/command/drop_in_bucket", {})
+    post("/franka/api/command/drop_in_bucket", {})
     s = wait_done(60)
     print(f"  state={s['state']} ball={s['ball_pos']} ee={s['ee_pos']}")
     img_after_dib = capture("01_ball_in_bucket")
@@ -75,16 +75,16 @@ def main():
     print(f"  red pixels in bucket frame: {n} centroid={c}")
 
     print("=== STEP 4: confirm ball is in bucket, then pick up FROM bucket ===")
-    pre_state = get("/api/state")
+    pre_state = get("/franka/api/state")
     print(f"  pre-pickup: ball={pre_state['ball_pos']} state={pre_state['state']} holding={pre_state['holding']}")
 
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
 
     # Sample mid-motion
     motion_samples = []
     for i in range(8):
         time.sleep(1.5)
-        mid = get("/api/state")
+        mid = get("/franka/api/state")
         img = capture(f"02_mid_pickup_{i:02d}")
         n, c = count_red(img)
         motion_samples.append({

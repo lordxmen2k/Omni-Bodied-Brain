@@ -39,7 +39,7 @@ def wait_done(timeout=60):
     end = time.time() + timeout
     last = {}
     while time.time() < end:
-        last = get("/api/state")
+        last = get("/franka/api/state")
         if last.get("state") != "task_running":
             return last
         time.sleep(0.2)
@@ -47,7 +47,7 @@ def wait_done(timeout=60):
 
 
 def capture(name):
-    with urllib.request.urlopen(f"{BASE}/api/scene_image", timeout=10) as r:
+    with urllib.request.urlopen(f"{BASE}/franka/api/scene_image", timeout=10) as r:
         img = Image.open(BytesIO(r.read())).convert("RGB")
     img.save(OUT / f"{name}.png")
     return img
@@ -83,7 +83,7 @@ def main():
 
     # ======== TEST 1: reset ========
     print("\n[1] reset (randomize_ball, fixed bucket)")
-    r = post("/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
+    r = post("/franka/api/command/reset", {"randomize_ball": True, "bucket_x": 0.40, "bucket_y": -0.55})
     s = wait_done(10)
     ball = s["ball_pos"]; bucket = s["bucket_pos"]
     in_range = (0.35 <= ball[0] <= 0.65) and (-0.25 <= ball[1] <= 0.25) and abs(ball[2] - 0.045) < 0.001
@@ -97,7 +97,7 @@ def main():
 
     # ======== TEST 2: pick_up from random floor ========
     print("\n[2] pick_up from floor")
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
     s = wait_done(45)
     p1 = capture("01_after_pickup")
     ball = s["ball_pos"]; ee = s["ee_pos"]
@@ -112,7 +112,7 @@ def main():
 
     # ======== TEST 3: drop (plain drop on floor) ========
     print("\n[3] drop (release on floor, NOT in bucket)")
-    post("/api/command/drop", {})
+    post("/franka/api/command/drop", {})
     s = wait_done(30)
     p2 = capture("02_after_drop")
     ball = s["ball_pos"]
@@ -127,7 +127,7 @@ def main():
 
     # ======== TEST 4: pick_up from the dropped position ========
     print("\n[4] pick_up from dropped position")
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
     s = wait_done(45)
     ball = s["ball_pos"]
     p3 = capture("03_pickup_again")
@@ -139,7 +139,7 @@ def main():
 
     # ======== TEST 5: drop_in_bucket ========
     print("\n[5] drop_in_bucket (place in bucket, then 4-phase lift)")
-    post("/api/command/drop_in_bucket", {})
+    post("/franka/api/command/drop_in_bucket", {})
     s = wait_done(60)
     ball = s["ball_pos"]; ee = s["ee_pos"]
     p4 = capture("04_drop_in_bucket")
@@ -167,9 +167,9 @@ def main():
 
     # ======== TEST 6: pick_up FROM bucket (the previously-buggy case) ========
     print("\n[6] pick_up FROM bucket (the previously-buggy 'drops and re-picks' case)")
-    pre = get("/api/state")
+    pre = get("/franka/api/state")
     print(f"  pre-pickup: ball={pre['ball_pos']} state={pre['state']} holding={pre['holding']}")
-    post("/api/command/pick_up", {})
+    post("/franka/api/command/pick_up", {})
     s = wait_done(45)
     p5 = capture("05_pickup_from_bucket")
     ball = s["ball_pos"]; ee = s["ee_pos"]
@@ -185,7 +185,7 @@ def main():
 
     # ======== TEST 7: reset (no randomize, deterministic) ========
     print("\n[7] reset (no randomize, fixed position)")
-    post("/api/command/reset", {"randomize_ball": False, "bucket_x": 0.30, "bucket_y": -0.40})
+    post("/franka/api/command/reset", {"randomize_ball": False, "bucket_x": 0.30, "bucket_y": -0.40})
     s = wait_done(10)
     ball = s["ball_pos"]; bucket = s["bucket_pos"]
     # Without randomize, ball stays where it was (or default if first reset)
@@ -197,8 +197,8 @@ def main():
     (results["pass" if ok else "fail"]).append("reset_deterministic")
 
     # ======== TEST 8: bucket slider (move bucket, ball stays) ========
-    print("\n[8] /api/set_bucket (slider-like, no randomize)")
-    post("/api/set_bucket", {"x": 0.50, "y": -0.30})
+    print("\n[8] /franka/api/set_bucket (slider-like, no randomize)")
+    post("/franka/api/set_bucket", {"x": 0.50, "y": -0.30})
     s = wait_done(10)
     bucket = s["bucket_pos"]
     ok = (abs(bucket[0] - 0.50) < 0.001) and (abs(bucket[1] + 0.30) < 0.001)
