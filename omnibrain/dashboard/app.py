@@ -122,11 +122,13 @@ def _add_pickplace_objects(spec: mujoco.MjSpec, ball_pos, bucket_pos) -> None:
         rgba=[1.0, 0.2, 0.2, 1.0],
     )
     bucket = spec.worldbody.add_body(name="bucket", mocap=True, pos=list(bucket_pos))
+    # Bucket walls shortened to 4cm so the 4cm-radius ball is fully visible from camera angle.
+    # Floor (z=0..0.004), 4 walls (z=0..0.04). Ball center at z=0.045, radius 0.04 -> top at 0.085.
     bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.10, 0.002], pos=[0, 0, 0.002], rgba=[0.2, 0.4, 1.0, 0.85])
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, 0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.08], pos=[0, -0.1, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
-    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.08], pos=[-0.1, 0, 0.08], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.02], pos=[0, 0.1, 0.02], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.10, 0.002, 0.02], pos=[0, -0.1, 0.02], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.02], pos=[0.1, 0, 0.02], rgba=[0.2, 0.4, 1.0, 0.85])
+    bucket.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.002, 0.10, 0.02], pos=[-0.1, 0, 0.02], rgba=[0.2, 0.4, 1.0, 0.85])
 
 
 def _build_scene(ball_pos, bucket_pos):
@@ -146,6 +148,11 @@ def _ee_pos() -> np.ndarray:
 def _set_mocap_ball(pos: np.ndarray) -> None:
     S.data.mocap_pos[0] = pos
     S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+    # Also update state-tracking S.ball_pos so /api/state and the UI see the held
+    # ball follow the EE in real time. Without this, state reads show the ball
+    # stuck at the grasp position even though the render is moving (mocap data
+    # was updated, but the dataclass field was not — so the read goes stale).
+    S.ball_pos = pos.copy()
 
 
 # ====== Model loader ======
@@ -444,12 +451,24 @@ def _cmd_pick_up() -> dict:
             S.ball_pos = ee_now + np.array([0, 0, 0.05])
             S.data.mocap_pos[0] = S.ball_pos
             S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
+            # Stash grasp EE pose for the vertical-clear waypoint (preserves x,y).
+            ee_at_grasp = ee_now.copy()
             mujoco.mj_forward(S.model, S.data)
-    # Phase 3: LIFT — back to home. Same small-step policy for smoothness.
+    # Phase 3a: VERTICAL CLEAR — straight up from the grasp point. Lifts the held
+    # ball well clear of any nearby obstacle (e.g. bucket rim if picking up from a
+    # bucket) before any lateral motion. Same x,y as grasp.
+    if grasped:
+        # Read ball z to know where the held ball is, then clear +25cm above that.
+        ball_clear_z = float(S.ball_pos[2]) + 0.25
+        clear_target = np.array([ee_at_grasp[0], ee_at_grasp[1], ball_clear_z])
+        ok3a, d3a, _ = _run_ik_to_target(clear_target, max_steps=120, reach_radius=0.04,
+                                          k=1.5, damping=0.05, max_dq=0.025, phase_name="lift_clear")
+    else:
+        ok3a, d3a = True, 0.0
+    # Phase 3b: TRAVEL to HOME — now safe to move laterally.
     HOME_EE = np.array([0.554, 0.0, 0.625])
-    lift = HOME_EE.copy()
-    ok3, d3, _ = _run_ik_to_target(lift, max_steps=250, reach_radius=0.04,
-                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="lift")
+    ok3, d3, _ = _run_ik_to_target(HOME_EE, max_steps=250, reach_radius=0.04,
+                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="lift_home")
     with S.lock:
         if grasped:
             S.state = "holding"
@@ -482,15 +501,23 @@ def _cmd_drop() -> dict:
         S.data.mocap_pos[0] = S.ball_pos
         S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
         S.holding = False
+        # Read EE pose at release point so the vertical-clear waypoint preserves x,y.
+        ee_at_release = S.data.site_xpos[ATTACHMENT_SITE_ID].copy()
         mujoco.mj_forward(S.model, S.data)
-    # Phase 3: LIFT arm back to HOME position
+    # Phase 3a: VERTICAL CLEAR — straight up from the release point to clear any nearby
+    # obstacles (ball, floor surface) by 30cm. Same x,y — no lateral sweep.
+    FLOOR_CLEAR_Z = 0.08 + 0.30  # 0.38 — well above floor-level clutter.
+    clear_target = np.array([ee_at_release[0], ee_at_release[1], FLOOR_CLEAR_Z])
+    ok2a, d2a, _ = _run_ik_to_target(clear_target, max_steps=120, reach_radius=0.04,
+                                      k=1.5, damping=0.05, max_dq=0.025, phase_name="drop_clear")
+    # Phase 3b: TRAVEL to HOME — now safe to move laterally (already well above the floor).
     HOME_EE = np.array([0.554, 0.0, 0.625])
-    lift_up = HOME_EE.copy()
-    ok2, d2, _ = _run_ik_to_target(lift_up, max_steps=250, reach_radius=0.04,
-                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="drop_lift")
+    ok2b, d2b, _ = _run_ik_to_target(HOME_EE, max_steps=250, reach_radius=0.04,
+                                      k=1.5, damping=0.05, max_dq=0.025, phase_name="drop_home")
     with S.lock:
         S.state = "idle"
-        S.last_result = f"drop: released at {S.ball_pos.round(3).tolist()}, arm lifted (descend={d1:.3f}m, lift={d2:.3f}m)"
+        S.last_result = (f"drop: released at {S.ball_pos.round(3).tolist()}, "
+                          f"arm cleared + homed (descend={d1:.3f}m, clear={d2a:.3f}m, home={d2b:.3f}m)")
         S.log.append(S.last_result)
     return {"ok": True, "result": S.last_result}
 
@@ -508,30 +535,39 @@ def _cmd_drop_in_bucket() -> dict:
     above = bucket_pos.copy(); above[2] = 0.25
     ok1, d1, _ = _run_ik_to_target(above, max_steps=250, reach_radius=0.06,
                                     k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_above")
-    # Phase 2: DESCEND into bucket
+    # Phase 2: DESCEND into bucket. Target z=0.10 — ball at z=0.04 sits
+    # half inside the (4cm tall) walls, half visible above the rim.
     into = bucket_pos.copy(); into[2] = 0.10
     ok2, d2, _ = _run_ik_to_target(into, max_steps=250, reach_radius=0.04,
                                     k=1.5, damping=0.05, max_dq=0.015, phase_name="bucket_into")
-    # Phase 3: RELEASE — ball at bucket
+    # Phase 3: RELEASE — ball at bucket, half above the rim
     with S.lock:
         S.ball_pos = bucket_pos + np.array([0, 0, 0.04])
         S.data.mocap_pos[0] = S.ball_pos
         S.data.mocap_quat[0] = [1.0, 0.0, 0.0, 0.0]
         S.holding = False
+        # Read EE pose at release point so the vertical-clear waypoint preserves x,y.
+        ee_at_release = S.data.site_xpos[ATTACHMENT_SITE_ID].copy()
         mujoco.mj_forward(S.model, S.data)
-    # Phase 4: LIFT arm back to HOME position
+    # Phase 4a: VERTICAL CLEAR — straight up from the release point to clear the
+    # 4cm bucket rim by 25cm. Same x,y as release — no lateral motion, so the arm
+    # does not sweep sideways through the wall.
+    BUCKET_RIM_Z = 0.04
+    clear_target = np.array([ee_at_release[0], ee_at_release[1], BUCKET_RIM_Z + 0.25])
+    ok3a, d3a, _ = _run_ik_to_target(clear_target, max_steps=120, reach_radius=0.04,
+                                      k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_clear")
+    # Phase 4b: TRAVEL to HOME — now safe to move laterally (already well above the bucket).
     HOME_EE = np.array([0.554, 0.0, 0.625])
-    lift_up = HOME_EE.copy()
-    ok3, d3, _ = _run_ik_to_target(lift_up, max_steps=250, reach_radius=0.04,
-                                    k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_lift")
+    ok3b, d3b, _ = _run_ik_to_target(HOME_EE, max_steps=250, reach_radius=0.04,
+                                      k=1.5, damping=0.05, max_dq=0.025, phase_name="bucket_home")
     with S.lock:
         S.state = "idle"
-        if ok1 and ok2 and ok3:
-            S.last_result = f"drop_in_bucket: placed + lifted (above={d1:.3f}m, into={d2:.3f}m, lift={d3:.3f}m)"
+        if ok1 and ok2 and ok3a and ok3b:
+            S.last_result = f"drop_in_bucket: placed + cleared + homed (above={d1:.3f}m, into={d2:.3f}m, clear={d3a:.3f}m, home={d3b:.3f}m)"
         else:
-            S.last_result = f"drop_in_bucket: (above={d1:.3f}m, into={d2:.3f}m, lift={d3:.3f}m)"
+            S.last_result = f"drop_in_bucket: (above={d1:.3f}m, into={d2:.3f}m, clear={d3a:.3f}m, home={d3b:.3f}m)"
         S.log.append(S.last_result)
-    return {"ok": ok1 and ok2 and ok3, "result": S.last_result}
+    return {"ok": ok1 and ok2 and ok3a and ok3b, "result": S.last_result}
 
 
 def _cmd_reset(randomize_ball: bool = True, bucket_x: Optional[float] = None, bucket_y: Optional[float] = None) -> dict:
@@ -641,12 +677,10 @@ def _enqueue_command(cmd: dict) -> dict:
 
     class FakeFuture:
         def set_result(self, r):
+            # NOTE: S.log.append is done by the _cmd_* worker, not here.
+            # This setter only caches the result for the HTTP response — DO NOT log.
             result_holder["result"] = r
             result_holder["done"] = True
-            S.last_result = r.get("result", str(r)) if isinstance(r, dict) else str(r)
-            S.log.append(S.last_result)
-            # If command put us in holding, store ball mocap pos
-            # (already handled by command worker)
 
     S.cmd_queue.put((cmd, FakeFuture()))
     return {"accepted": True, "job_id": job_id, "result": result_holder["result"]}
@@ -808,3 +842,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
