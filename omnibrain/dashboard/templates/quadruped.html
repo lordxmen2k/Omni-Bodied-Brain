@@ -43,6 +43,15 @@
     .row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; }
     .row .label { color: #999; }
     .row .val { font-family: 'Consolas', 'Courier New', monospace; }
+    .section-title {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #333;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7dd87d;
+    }
     .log {
       background: #1a1a1a; border: 1px solid #333; border-radius: 4px;
       padding: 8px; margin-top: 8px; max-height: 200px; overflow-y: auto;
@@ -75,9 +84,13 @@
       <div class="row"><span class="label">last action</span><span class="val" id="last-action">-</span></div>
       <div class="row"><span class="label">last result</span><span class="val" id="last-result">-</span></div>
 
+      <div class="section-title">Perception</div>
+      <div class="row"><span class="label">red drum (x, y)</span><span class="val" id="red-drum-xy">-</span></div>
+      <div class="row"><span class="label">green drum (x, y)</span><span class="val" id="green-drum-xy">-</span></div>
+      <div class="row"><span class="label">current target (x, y)</span><span class="val" id="target-xy">-</span></div>
+
       <div class="btn-row">
         <button id="btn-start" class="primary" onclick="sendCmd('start')">START</button>
-        <button id="btn-turn" class="success" onclick="sendCmd('turn_around')">TURN AROUND</button>
         <button id="btn-reset" class="danger" onclick="sendCmd('reset')">RESET</button>
       </div>
 
@@ -106,12 +119,16 @@
         document.getElementById('step-count').textContent = s.step_count;
         document.getElementById('last-action').textContent = s.last_action || '-';
         document.getElementById('last-result').textContent = s.last_result || '-';
+        document.getElementById('target-xy').textContent =
+          s.target_xy ? `${s.target_xy[0].toFixed(3)}, ${s.target_xy[1].toFixed(3)}` : 'not detected';
+        document.getElementById('red-drum-xy').textContent =
+          s.red_drum_xy ? `${s.red_drum_xy[0].toFixed(3)}, ${s.red_drum_xy[1].toFixed(3)}` : 'not detected';
+        document.getElementById('green-drum-xy').textContent =
+          s.green_drum_xy ? `${s.green_drum_xy[0].toFixed(3)}, ${s.green_drum_xy[1].toFixed(3)}` : 'not detected';
         // Button state machine
         const canStart = s.state === 'idle';
-        const canTurn = s.state === 'belly_down';
-        const canReset = s.state !== 'resetting' && s.state !== 'standing_up' && s.state !== 'turning';
+        const canReset = s.state !== 'resetting';
         document.getElementById('btn-start').disabled = !canStart;
-        document.getElementById('btn-turn').disabled = !canTurn;
         document.getElementById('btn-reset').disabled = !canReset;
         // Log
         const logEl = document.getElementById('log');

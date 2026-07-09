@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import io
 import json
+import logging
 import queue
 import threading
 import time
@@ -744,8 +745,6 @@ def _quadruped_command_worker():
             try:
                 if name == "start":
                     res = quadruped.q_action_start(Q)
-                elif name == "turn_around":
-                    res = quadruped.q_action_turn_around(Q)
                 elif name == "reset":
                     res = quadruped.q_action_reset(Q)
                 else:
@@ -891,6 +890,61 @@ def create_app() -> FastAPI:
         # Larger render so the Go2 is clearly visible (no grasshopper effect).
         Q.renderer = mujoco.Renderer(Q.model, height=720, width=1280)
         print(f"[quadruped] scene built: start={quadruped.START_XY} finish={quadruped.FINISH_XY}", flush=True)
+        # Path A: detect BOTH drums at startup so the patrol loop can always
+        # pick the further one. Uses the quadruped's scene_image camera config
+        # (azimuth 90, distance 4.5, lookat midpoint of the two drums).
+        try:
+            quad_cam_cfg = {
+                "azimuth": 90.0,
+                "elevation": -20.0,
+                "distance": 4.5,
+                "lookat": [
+                    (quadruped.START_DRUM[0] + quadruped.FINISH_DRUM[0]) / 2.0,
+                    (quadruped.START_DRUM[1] + quadruped.FINISH_DRUM[1]) / 2.0,
+                    0.4,
+                ],
+            }
+            detected = redetect(
+                Q.model, Q.data, ["red_drum", "green_drum"], camera_config=quad_cam_cfg
+            )
+            with Q.lock:
+                if detected.get("red_drum") is not None:
+                    Q.red_drum_xy = (float(detected["red_drum"][0]), float(detected["red_drum"][1]))
+                if detected.get("green_drum") is not None:
+                    Q.green_drum_xy = (float(detected["green_drum"][0]), float(detected["green_drum"][1]))
+                # Pick the further from current base as the first target.
+                bx, by = float(Q.base_pos[0]), float(Q.base_pos[1])
+                red = Q.red_drum_xy
+                green = Q.green_drum_xy
+                if red is not None and green is not None:
+                    import math as _m
+                    d_red = _m.hypot(red[0] - bx, red[1] - by)
+                    d_green = _m.hypot(green[0] - bx, green[1] - by)
+                    Q.target_xy = red if d_red > d_green else green
+                elif red is not None:
+                    Q.target_xy = red
+                elif green is not None:
+                    Q.target_xy = green
+                else:
+                    Q.target_xy = None
+                Q.log.append(
+                    f"detect: red_drum={Q.red_drum_xy} green_drum={Q.green_drum_xy} "
+                    f"-> first target={Q.target_xy}"
+                )
+            # Also log via the proper logger.
+            _log = logging.getLogger("omnibrain")
+            _log.info(
+                f"[quadruped.perception] startup detect: "
+                f"red={Q.red_drum_xy} green={Q.green_drum_xy} -> first_target={Q.target_xy}"
+            )
+            print(
+                f"[quadruped] startup detect: red={Q.red_drum_xy} green={Q.green_drum_xy} "
+                f"-> first_target={Q.target_xy}",
+                flush=True,
+            )
+        except Exception as e:
+            logging.getLogger("omnibrain").error(f"[quadruped.perception] detect failed: {e}")
+            print(f"[quadruped] startup detect failed: {e}", flush=True)
         _start_quadruped_worker()
 
     @franka_router.get("/", response_class=HTMLResponse)
@@ -1021,6 +1075,9 @@ def create_app() -> FastAPI:
                 "base_yaw": Q.base_yaw,
                 "facing_forward": Q.facing_forward,
                 "on_belly": Q.on_belly,
+                "target_xy": Q.target_xy,
+                "red_drum_xy": Q.red_drum_xy,
+                "green_drum_xy": Q.green_drum_xy,
                 "step_count": Q.step_count,
                 "last_action": Q.last_action,
                 "last_result": Q.last_result,
@@ -1056,13 +1113,22 @@ def create_app() -> FastAPI:
     async def q_cmd_start():
         return _enqueue_quadruped_command("start")
 
-    @quadruped_router.post("/api/command/turn_around")
-    async def q_cmd_turn_around():
-        return _enqueue_quadruped_command("turn_around")
-
     @quadruped_router.post("/api/command/reset")
     async def q_cmd_reset():
-        return _enqueue_quadruped_command("reset")
+        """Force reset. Sets the interrupt flags directly (bypasses the worker
+        queue) so the running walk loop notices within one step (~50ms) and
+        the patrol loop does the actual snap-to-start.
+        """
+        with Q.lock:
+            was_running = Q.state in ("walking", "lying_down", "belly_down", "standing_up")
+            if was_running:
+                Q.reset_pending = True
+                Q.state = "resetting"
+                Q.last_action = "reset"
+            else:
+                # Idle — do the reset inline so it takes effect immediately.
+                quadruped.q_action_reset(Q)
+        return {"ok": True, "result": "reset triggered" + (" (patrol will snap on next walk step)" if was_running else "")}
 
     @quadruped_router.get("/healthz")
     async def q_healthz():

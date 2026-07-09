@@ -28,6 +28,41 @@ TARGET_SPECS = {
         "b_minus_g": 5,
         "min_pixels": 10,
     },
+    # Quadruped finish drum: same red color as the Franka ball, but lives in
+    # a different workspace (X up to ~5 m, no Franka arm in the way).
+    "red_drum": {
+        "kind": "dominant_warm",
+        "min_r": 110,
+        "r_minus_g": 25,
+        "r_minus_b": 25,
+        "min_pixels": 5,
+    },
+    # Quadruped start drum: G-dominant green (rgba 0.2 0.9 0.3). Same workspace
+    # as the red drum. G must be well above R and B.
+    "green_drum": {
+        "kind": "dominant_green",
+        "min_g": 150,
+        "g_minus_r": 100,
+        "g_minus_b": 80,
+        "min_pixels": 5,
+    },
+}
+
+# Per-target workspace envelope (when the global WORKSPACE_* constants are
+# too Franka-specific to apply). Keyed by target name.
+_TARGET_WORKSPACE = {
+    "red_drum": {
+        "x": (-0.5, 6.0),
+        "y": (-1.0, 1.0),
+        "z": (-0.1, 0.5),
+        "force_z": 0.05,
+    },
+    "green_drum": {
+        "x": (-0.5, 6.0),
+        "y": (-1.0, 1.0),
+        "z": (-0.1, 0.5),
+        "force_z": 0.05,
+    },
 }
 
 
@@ -43,6 +78,10 @@ def _color_mask(rgb, spec):
         return ((B > spec["min_b"])
                 & ((B - R) > spec["b_minus_r"])
                 & ((B - G) > spec["b_minus_g"]))
+    if spec["kind"] == "dominant_green":
+        return ((G > spec["min_g"])
+                & ((G - R) > spec["g_minus_r"])
+                & ((G - B) > spec["g_minus_b"]))
     raise ValueError(f"unknown kind {spec['kind']}")
 
 
@@ -147,22 +186,25 @@ def redetect(model, data, targets, *, camera_config=None, width=640, height=480)
             view = renderer._scene.camera[0]
             world = _pixel_to_world(u, v, d, view, (H, W))
             world = np.asarray(world, dtype=np.float64)
-            if not (WORKSPACE_X[0] <= world[0] <= WORKSPACE_X[1]):
+            # Per-target workspace envelope. Falls back to the Franka defaults
+            # for targets without an override entry.
+            ws = _TARGET_WORKSPACE.get(name)
+            if ws is None:
+                ws = {
+                    "x": WORKSPACE_X, "y": WORKSPACE_Y,
+                    "z": WORKSPACE_Z_BALL if name == "red_ball" else WORKSPACE_Z_BUCKET,
+                    "force_z": 0.045 if name == "red_ball" else 0.0,
+                }
+            if not (ws["x"][0] <= world[0] <= ws["x"][1]):
                 out[name] = None
                 continue
-            if not (WORKSPACE_Y[0] <= world[1] <= WORKSPACE_Y[1]):
+            if not (ws["y"][0] <= world[1] <= ws["y"][1]):
                 out[name] = None
                 continue
-            if name == "red_ball":
-                if not (WORKSPACE_Z_BALL[0] <= world[2] <= WORKSPACE_Z_BALL[1]):
-                    out[name] = None
-                    continue
-                world[2] = 0.045
-            elif name == "blue_bucket":
-                if not (WORKSPACE_Z_BUCKET[0] <= world[2] <= WORKSPACE_Z_BUCKET[1]):
-                    out[name] = None
-                    continue
-                world[2] = 0.0
+            if not (ws["z"][0] <= world[2] <= ws["z"][1]):
+                out[name] = None
+                continue
+            world[2] = ws["force_z"]
             out[name] = [float(world[0]), float(world[1]), float(world[2])]
     finally:
         try:
