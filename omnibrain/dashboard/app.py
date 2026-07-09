@@ -37,6 +37,7 @@ from fastapi.templating import Jinja2Templates
 from omnibrain.low_level.controller import LowLevelController
 from omnibrain.utils.logging import setup_logging
 from omnibrain.dashboard import quadruped
+from omnibrain.dashboard.perception import redetect
 
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
@@ -115,6 +116,41 @@ def _add_pickplace_objects(spec: mujoco.MjSpec, ball_pos, bucket_pos) -> None:
         type=mujoco.mjtGeom.mjGEOM_PLANE,
         size=[2.0, 2.0, 0.1],
         rgba=[0.85, 0.85, 0.85, 1.0],
+    )
+    # ---- Lighting: fr3.xml ships with no lights, so the scene is dark.
+    # Add three lights via the spec (we don't edit the Menagerie XML):
+    #   1. Soft hemisphere ambient from above — fills the whole scene.
+    #   2. Spotlight aimed at the robot base, ~50cm above — makes the arm pop.
+    #   3. Soft fill from the camera side so the bucket and far edge are visible.
+    spec.worldbody.add_light(
+        name="ambient",
+        pos=[0, 0, 3.0],
+        dir=[0, 0, -1],
+        type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL,
+        diffuse=[0.55, 0.55, 0.55],
+        specular=[0.15, 0.15, 0.15],
+        castshadow=False,
+    )
+    spec.worldbody.add_light(
+        name="robot_spot",
+        pos=[0.3, 0, 1.5],
+        dir=[0, 0, -1],
+        type=mujoco.mjtLightType.mjLIGHT_SPOT,
+        cutoff=45.0,
+        exponent=5.0,
+        attenuation=[1.0, 0.05, 0.0],
+        diffuse=[0.95, 0.95, 0.95],
+        specular=[0.25, 0.25, 0.25],
+        castshadow=True,
+    )
+    spec.worldbody.add_light(
+        name="fill",
+        pos=[1.0, 0.5, 1.0],
+        dir=[-0.5, -0.2, -1.0],
+        type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL,
+        diffuse=[0.35, 0.35, 0.40],
+        specular=[0.10, 0.10, 0.10],
+        castshadow=False,
     )
     ball = spec.worldbody.add_body(name="pickup_ball", mocap=True, pos=list(ball_pos))
     ball.add_geom(
@@ -435,6 +471,21 @@ def _cmd_pick_up() -> dict:
         S.last_action = "pick_up"
         ball_pos = S.ball_pos.copy()
         S.step_log = []
+    # Path A: redetect ball position right before pick_up. State check already
+    # done above so we never overwrite S.ball_pos when the ball is already held.
+    try:
+        detected = redetect(S.model, S.data, ["red_ball"])
+        if detected.get("red_ball") is not None:
+            with S.lock:
+                xy = detected["red_ball"]
+                S.ball_pos = np.array([xy[0], xy[1], 0.045])
+                S.data.mocap_pos[0] = S.ball_pos
+                S.log.append(
+                    f"redetect: ball=[{S.ball_pos[0]:.3f}, {S.ball_pos[1]:.3f}, {S.ball_pos[2]:.3f}]"
+                )
+            mujoco.mj_forward(S.model, S.data)
+    except Exception:
+        pass
     # Phase 1: APPROACH — go above the ball. Smaller k + max_dq = more steps
     # = smoother visible motion (avoids the "snap in 4 jumps" feel).
     approach = ball_pos.copy(); approach[2] = max(0.30, ball_pos[2] + 0.25)
@@ -526,9 +577,27 @@ def _cmd_drop() -> dict:
 
 def _cmd_drop_in_bucket() -> dict:
     """Four-phase drop in bucket: MOVE above -> DESCEND into -> RELEASE -> LIFT arm up."""
+    # State check FIRST so we never overwrite the bucket position when the
+    # ball isn't actually being held (or when state is otherwise invalid).
     with S.lock:
         if S.state != "holding":
             return {"ok": False, "error": f"cannot drop_in_bucket from state={S.state}"}
+        bucket_pos = S.bucket_pos.copy()
+    # Path A: redetect bucket position right before drop.
+    try:
+        detected = redetect(S.model, S.data, ["blue_bucket"])
+        if detected.get("blue_bucket") is not None:
+            with S.lock:
+                xy = detected["blue_bucket"]
+                S.bucket_pos = np.array([xy[0], xy[1], 0.0])
+                S.data.mocap_pos[1] = S.bucket_pos
+                S.log.append(
+                    f"redetect: bucket=[{S.bucket_pos[0]:.3f}, {S.bucket_pos[1]:.3f}, {S.bucket_pos[2]:.3f}]"
+                )
+            mujoco.mj_forward(S.model, S.data)
+    except Exception:
+        pass
+    with S.lock:
         S.state = "task_running"
         S.last_action = "drop_in_bucket"
         bucket_pos = S.bucket_pos.copy()
@@ -793,6 +862,29 @@ def create_app() -> FastAPI:
         print(f"[dashboard] scene built: ball={S.ball_pos.round(3).tolist()} bucket={S.bucket_pos.round(3).tolist()}", flush=True)
         print(f"[dashboard] attachment_site_id={ATTACHMENT_SITE_ID}", flush=True)
         print(f"[dashboard] nmocap={S.model.nmocap}", flush=True)
+
+        # ----- Path A: initial camera-based detection at startup. Detected
+        # ball/bucket coords overwrite the dataclass defaults; rejected if
+        # outside workspace. Caller's renderer is never touched.
+        try:
+            detected = redetect(S.model, S.data, ["red_ball", "blue_bucket"])
+            with S.lock:
+                if detected.get("red_ball") is not None:
+                    xy = detected["red_ball"]
+                    S.ball_pos = np.array([xy[0], xy[1], 0.045])
+                    S.data.mocap_pos[0] = S.ball_pos
+                if detected.get("blue_bucket") is not None:
+                    xy = detected["blue_bucket"]
+                    S.bucket_pos = np.array([xy[0], xy[1], 0.0])
+                    S.data.mocap_pos[1] = S.bucket_pos
+                S.log.append(
+                    f"detect: ball=[{S.ball_pos[0]:.3f}, {S.ball_pos[1]:.3f}, {S.ball_pos[2]:.3f}] "
+                    f"bucket=[{S.bucket_pos[0]:.3f}, {S.bucket_pos[1]:.3f}, {S.bucket_pos[2]:.3f}]"
+                )
+            mujoco.mj_forward(S.model, S.data)
+            print(f"[perception] startup: red_ball={detected.get('red_ball')} blue_bucket={detected.get('blue_bucket')}", flush=True)
+        except Exception as e:
+            print(f"[perception] startup detect failed: {e}", flush=True)
 
         # ----- Quadruped (Unitree Go2) initialization -----
         Q.model, Q.data = quadruped.build_scene()
